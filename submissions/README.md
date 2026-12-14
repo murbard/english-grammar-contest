@@ -1,0 +1,28 @@
+# Submissions
+
+To submit a grammar to the English Grammar Contest, open a **Pull Request** adding:
+
+```text
+submissions/<team>/<division>.gfc
+```
+
+where `<division>` is one of:
+
+- `tiny` (≤ 4,096 bytes / 4 KiB)
+- `small` (≤ 16,384 bytes / 16 KiB)
+- `medium` (≤ 65,536 bytes / 64 KiB)
+- `large` (≤ 262,144 bytes / 256 KiB)
+- `xl` (≤ 1,048,576 bytes / 1 MiB)
+- `open` (≤ 4,194,304 bytes / 4 MiB)
+
+You may optionally include:
+- `submissions/<team>/<division>_states.tsv` — human-readable state labels (ignored by the judge)
+- `submissions/<team>/README.md` — notes on how you built or trained your grammar
+
+## What happens when you open a PR
+
+1. **Automated CI check:** GitHub Actions compiles `gfc`, validates your `.gfc` file against the rules for `<division>`, and runs a sanity score on `data/sample_train.txt`.
+2. **Offline hidden scoring:** Once CI passes, a maintainer scores your `.gfc` file offline against the frozen secret validation set (`hidden_eval.txt`, SHA-256 committed in `COMMITMENT.md`) inside the 4 GiB cgroup v2 harness.
+3. **Leaderboard update:** Your aggregate BPC score is added to the leaderboard and your PR is merged.
+
+Each team may submit or replace its entry at most once per division per 24-hour period.

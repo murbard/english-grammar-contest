@@ -89,6 +89,10 @@ Every valid `.gfc` grammar supports all seven symbolic queries out of the box:
 ./gfc sample examples/glide.gfc --seed 7 --count 5
 ```
 
+## Submitting an entry
+
+Open a **Pull Request** adding `submissions/<team>/<division>.gfc` (where `<division>` is `tiny`, `small`, `medium`, `large`, `xl`, or `open`; see [`submissions/README.md`](submissions/README.md)). GitHub Actions automatically validates your `.gfc` file and runs a sanity score on `data/sample_train.txt`; a maintainer then scores it offline on the frozen secret validation set and updates the leaderboard.
+
 ## Public training set & secret validation set
 
 - **Public training set:** A 500-segment sample is included in [`data/sample_train.txt`](data/sample_train.txt). Upload the full normalized public training split as a **GitHub Release asset** (not committed directly to Git or Git LFS).

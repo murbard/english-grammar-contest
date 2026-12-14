@@ -257,8 +257,8 @@ make test
     <h2 id="submit">7. How to Submit</h2>
     <ol>
       <li>Validate your grammar locally with <code>./gfc validate my_model.gfc --division &lt;div&gt;</code> and test it on <code>data/sample_train.txt</code> (or via <code>./tools/run_judge.sh</code> to verify the 4 GiB memory cap).</li>
-      <li>Submit your <code>.gfc</code> file (and optional state-label TSV) along with your team name and chosen division via the repository. There is no deadline.</li>
-      <li>Each team may submit or update its entry at most once per division per 24 hours. Eligible entries are scored on the frozen secret validation set and posted to the live leaderboard (aggregate BPC only).</li>
+      <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;team&gt;/&lt;division&gt;.gfc</code> (where <code>&lt;division&gt;</code> is one of <code>tiny</code>, <code>small</code>, <code>medium</code>, <code>large</code>, <code>xl</code>, or <code>open</code>), plus an optional <code>&lt;division&gt;_states.tsv</code> label table.</li>
+      <li>GitHub Actions automatically validates your grammar and runs a sanity check on <code>data/sample_train.txt</code>. Once CI passes, a maintainer scores it offline against the frozen secret validation set, updates the leaderboard, and merges your PR. There is no deadline (limit: one update per team per division per 24 hours).</li>
     </ol>
   </main>
 

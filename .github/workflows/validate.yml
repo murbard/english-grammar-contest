@@ -1,0 +1,58 @@
+name: Validate GFC Submissions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ make libgmp-dev libmpfr-dev python3
+
+      - name: Build reference judge and run audit tests
+        run: |
+          make
+          make test
+
+      - name: Validate Glide baseline
+        run: ./gfc validate examples/glide.gfc --division xl
+
+      - name: Validate PR submission(s)
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_SHA"...HEAD -- 'submissions/*/*.gfc' || true)
+          if [ -z "$CHANGED" ]; then
+            echo "No .gfc submission files added or modified in this PR."
+            exit 0
+          fi
+          echo "$CHANGED" | while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            base="$(basename "$file" .gfc)"
+            case "$base" in
+              tiny|small|medium|large|xl|open) ;;
+              *)
+                echo "Error: $file must be named <division>.gfc (tiny|small|medium|large|xl|open)" >&2
+                exit 1
+                ;;
+            esac
+            echo "=== Validating $file (division: $base) ==="
+            ./gfc validate "$file" --division "$base"
+            echo "=== Sanity scoring $file on data/sample_train.txt ==="
+            ./gfc score "$file" data/sample_train.txt --division "$base"
+          done
