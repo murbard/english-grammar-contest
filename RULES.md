@@ -17,12 +17,12 @@ is 1,024 bytes. The limits include the header and every byte of model data.
 
 | Division | Maximum bytes |
 |---|---:|
-| Tiny | 4,096 |
-| Small | 16,384 |
-| Medium | 65,536 |
-| Large | 262,144 |
+| XS | 4,096 |
+| S | 16,384 |
+| M | 65,536 |
+| L | 262,144 |
 | XL | 1,048,576 |
-| Open | 4,194,304 |
+| XXL | 4,194,304 |
 
 Training tools and training compute are unrestricted. Only the grammar file
 runs through the judge. Submitters supply no executable code, decoder,

@@ -9,16 +9,16 @@
 namespace gfc {
 
 // Contest size divisions (Section 1)
-enum class Division { Tiny, Small, Medium, Large, XL, Open };
+enum class Division { XS, S, M, L, XL, XXL };
 
 inline size_t division_max_bytes(Division d) {
     switch (d) {
-        case Division::Tiny:   return 4096;
-        case Division::Small:  return 16384;
-        case Division::Medium: return 65536;
-        case Division::Large:  return 262144;
-        case Division::XL:     return 1048576;
-        case Division::Open:   return 4194304;
+        case Division::XS:  return 4096;
+        case Division::S:   return 16384;
+        case Division::M:   return 65536;
+        case Division::L:   return 262144;
+        case Division::XL:  return 1048576;
+        case Division::XXL: return 4194304;
     }
     return 4194304;
 }
@@ -158,7 +158,7 @@ inline std::string encode_utf8(const std::vector<uint32_t>& cps) {
 }
 
 // Decoder & validator entry points
-Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes = division_max_bytes(Division::Open));
+Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes = division_max_bytes(Division::XXL));
 void validate_grammar(Grammar& g);
 
 } // namespace gfc

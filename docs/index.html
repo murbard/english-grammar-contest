@@ -65,51 +65,41 @@
 
     <h2 id="leaderboard">Leaderboard</h2>
     <p>
-      Permanent rolling leaderboard ranked by lowest <strong>bits per ASCII character (BPC)</strong>
-      on the frozen secret validation set (<code>hidden_eval.txt</code>, 5,185 segments, 1,825,525 printable ASCII characters).
-      There is no deadline—beat any division record at any time to claim the top spot.
+      Permanent rolling Top 10 leaderboard for each league, ranked by lowest
+      <strong>bits per ASCII character (BPC)</strong> on the frozen secret validation set
+      (<code>hidden_eval.txt</code>, 5,185 segments, 1,825,525 printable ASCII characters).
+      There is no deadline—beat any entry to climb the board.
     </p>
-    <table>
-      <thead>
-        <tr>
-          <th>Division</th>
-          <th class="num">Cap</th>
-          <th>Leader</th>
-          <th class="num">Size (bytes)</th>
-          <th class="num">Hidden BPC</th>
-          <th>Date (UTC)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Tiny</td><td class="num">4 KiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-        <tr><td>Small</td><td class="num">16 KiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-        <tr><td>Medium</td><td class="num">64 KiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-        <tr><td>Large</td><td class="num">256 KiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-        <tr><td>XL</td><td class="num">1 MiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-        <tr><td>Open</td><td class="num">4 MiB</td><td><em>Open — be the first</em></td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
-      </tbody>
-    </table>
+    <div class="league-tabs" role="tablist" aria-label="League leaderboards">
+      <button class="league-tab" data-league="XS" role="tab" aria-selected="false">XS (4 KiB)</button>
+      <button class="league-tab" data-league="S" role="tab" aria-selected="false">S (16 KiB)</button>
+      <button class="league-tab" data-league="M" role="tab" aria-selected="false">M (64 KiB)</button>
+      <button class="league-tab" data-league="L" role="tab" aria-selected="false">L (256 KiB)</button>
+      <button class="league-tab active" data-league="XL" role="tab" aria-selected="true">XL (1 MiB)</button>
+      <button class="league-tab" data-league="XXL" role="tab" aria-selected="false">XXL (4 MiB)</button>
+    </div>
+    <div id="leaderboard-panels"></div>
 
-    <h2 id="divisions">1. Size Divisions</h2>
+    <h2 id="divisions">1. Size Divisions (Leagues)</h2>
     <p>
-      An entry is one binary <code>.gfc</code> file and one chosen division (1 KiB = 1,024 bytes).
+      An entry is one binary <code>.gfc</code> file and one chosen league (1 KiB = 1,024 bytes).
       Training compute and training tools are unrestricted; only the grammar file runs through the judge.
     </p>
     <table>
       <thead>
         <tr>
-          <th>Division</th>
+          <th>League</th>
           <th class="num">Maximum Size (bytes)</th>
           <th>Human Size</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Tiny</td><td class="num">4,096</td><td>4 KiB</td></tr>
-        <tr><td>Small</td><td class="num">16,384</td><td>16 KiB</td></tr>
-        <tr><td>Medium</td><td class="num">65,536</td><td>64 KiB</td></tr>
-        <tr><td>Large</td><td class="num">262,144</td><td>256 KiB</td></tr>
+        <tr><td>XS</td><td class="num">4,096</td><td>4 KiB</td></tr>
+        <tr><td>S</td><td class="num">16,384</td><td>16 KiB</td></tr>
+        <tr><td>M</td><td class="num">65,536</td><td>64 KiB</td></tr>
+        <tr><td>L</td><td class="num">262,144</td><td>256 KiB</td></tr>
         <tr><td>XL</td><td class="num">1,048,576</td><td>1 MiB</td></tr>
-        <tr><td>Open</td><td class="num">4,194,304</td><td>4 MiB</td></tr>
+        <tr><td>XXL</td><td class="num">4,194,304</td><td>4 MiB</td></tr>
       </tbody>
     </table>
 
@@ -257,7 +247,7 @@ make test
     <h2 id="submit">7. How to Submit</h2>
     <ol>
       <li>Validate your grammar locally with <code>./gfc validate my_model.gfc --division &lt;div&gt;</code> and test it on <code>data/sample_train.txt</code> (or via <code>./tools/run_judge.sh</code> to verify the 4 GiB memory cap).</li>
-      <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;team&gt;/&lt;division&gt;.gfc</code> (where <code>&lt;division&gt;</code> is one of <code>tiny</code>, <code>small</code>, <code>medium</code>, <code>large</code>, <code>xl</code>, or <code>open</code>), plus an optional <code>&lt;division&gt;_states.tsv</code> label table.</li>
+      <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;handle&gt;/&lt;league&gt;.gfc</code> (where <code>&lt;league&gt;</code> is one of <code>xs</code>, <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code>, or <code>xxl</code>), plus an optional <code>&lt;league&gt;_states.tsv</code> label table. Please note in your PR description (or <code>submissions/&lt;handle&gt;/README.md</code>) the <strong>model / tool used</strong> to build the grammar (e.g., <code>Codex Astra 6.3</code>, custom Python/C++, human-crafted, etc.).</li>
       <li>GitHub Actions automatically validates your grammar and runs a sanity check on <code>data/sample_train.txt</code>. Once CI passes, a maintainer scores it offline against the frozen secret validation set, updates the leaderboard, and merges your PR. There is no deadline (limit: one update per team per division per 24 hours).</li>
     </ol>
   </main>
@@ -265,5 +255,94 @@ make test
   <footer>
     English Grammar Contest · Reference implementation and rules v0.2 · Built for reproducible science.
   </footer>
+
+  <script>
+    (async function () {
+      const leagues = ["XS", "S", "M", "L", "XL", "XXL"];
+      const container = document.getElementById("leaderboard-panels");
+      let data = {};
+      try {
+        const res = await fetch("leaderboard.json");
+        data = await res.json();
+      } catch (e) {
+        data = {};
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      for (const lg of leagues) {
+        const entries = (data[lg] || []).slice(0, 10);
+        const panel = document.createElement("div");
+        panel.className = "league-panel" + (lg === "XL" ? " active" : "");
+        panel.dataset.league = lg;
+
+        let rows = "";
+        for (let rank = 1; rank <= 10; rank++) {
+          const e = entries[rank - 1];
+          if (e) {
+            const modelHtml = e.url
+              ? `<a href="${esc(e.url)}">${esc(e.entry)}</a>`
+              : esc(e.entry);
+            const teamHtml = e.team_url
+              ? `<a href="${esc(e.team_url)}">${esc(e.team)}</a>`
+              : esc(e.team);
+            rows += `<tr>
+              <td class="num">${rank}</td>
+              <td>${modelHtml}</td>
+              <td>${teamHtml}</td>
+              <td>${esc(e.model || "—")}</td>
+              <td class="num">${Number(e.bytes).toLocaleString("en-US")}</td>
+              <td class="num"><strong>${esc(e.bpc)}</strong></td>
+              <td>${esc(e.date)}</td>
+            </tr>`;
+          } else {
+            rows += `<tr class="rank-empty">
+              <td class="num">${rank}</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td>—</td>
+            </tr>`;
+          }
+        }
+
+        panel.innerHTML = `<table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Entry</th>
+              <th>Author</th>
+              <th>Model / Tool</th>
+              <th class="num">Size (bytes)</th>
+              <th class="num">Hidden BPC</th>
+              <th>Date (UTC)</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+        container.appendChild(panel);
+      }
+
+      document.querySelectorAll(".league-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lg = btn.dataset.league;
+          document.querySelectorAll(".league-tab").forEach(b => {
+            const on = b.dataset.league === lg;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          document.querySelectorAll(".league-panel").forEach(p => {
+            p.classList.toggle("active", p.dataset.league === lg);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -288,6 +288,48 @@ pre code {
   color: var(--muted);
 }
 
+.league-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.league-tab {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.league-tab:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.league-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.league-panel {
+  display: none;
+}
+
+.league-panel.active {
+  display: block;
+}
+
+.rank-empty td {
+  color: var(--muted);
+}
+
 footer {
   max-width: 960px;
   margin: 0 auto;

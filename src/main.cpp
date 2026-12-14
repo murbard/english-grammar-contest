@@ -30,14 +30,16 @@ std::vector<uint8_t> read_file_bytes(const std::string& path) {
     return buf;
 }
 
-Division parse_division(const std::string& s) {
-    if (s == "tiny") return Division::Tiny;
-    if (s == "small") return Division::Small;
-    if (s == "medium") return Division::Medium;
-    if (s == "large") return Division::Large;
+Division parse_division(const std::string& raw) {
+    std::string s = raw;
+    for (char& c : s) if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+    if (s == "xs") return Division::XS;
+    if (s == "s") return Division::S;
+    if (s == "m") return Division::M;
+    if (s == "l") return Division::L;
     if (s == "xl") return Division::XL;
-    if (s == "open") return Division::Open;
-    throw std::invalid_argument("Unknown division: " + s + " (expected tiny|small|medium|large|xl|open)");
+    if (s == "xxl") return Division::XXL;
+    throw std::invalid_argument("Unknown division: " + raw + " (expected xs|s|m|l|xl|xxl)");
 }
 
 std::string json_escape(const std::string& s) {
@@ -233,7 +235,7 @@ void print_usage() {
         "Usage: gfc <command> [options]\n"
         "\n"
         "Commands:\n"
-        "  validate <model.gfc> [--division tiny|small|medium|large|xl|open]\n"
+        "  validate <model.gfc> [--division xs|s|m|l|xl|xxl]\n"
         "  score <model.gfc> <segments.txt> [--division ...] [--segments] [--exact]\n"
         "  parse <model.gfc> <segment> [--labels states.tsv]\n"
         "  forest <model.gfc> <segment>\n"
@@ -255,7 +257,7 @@ int main(int argc, char** argv) {
         if (cmd == "validate") {
             if (argc < 3) { print_usage(); return 2; }
             std::string model_path = argv[2];
-            Division div = Division::Open;
+            Division div = Division::XXL;
             for (int i = 3; i < argc; ++i) {
                 if (std::string(argv[i]) == "--division" && i + 1 < argc) {
                     div = parse_division(argv[++i]);
@@ -276,7 +278,7 @@ int main(int argc, char** argv) {
             if (argc < 4) { print_usage(); return 2; }
             std::string model_path = argv[2];
             std::string seg_path = argv[3];
-            Division div = Division::Open;
+            Division div = Division::XXL;
             bool show_segments = false;
             bool exact = false;
             for (int i = 4; i < argc; ++i) {

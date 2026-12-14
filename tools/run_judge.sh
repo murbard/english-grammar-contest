@@ -4,13 +4,13 @@
 set -euo pipefail
 
 if [ "$#" -lt 2 ]; then
-    echo "Usage: $0 <model.gfc> <segments.txt> [tiny|small|medium|large|xl|open]" >&2
+    echo "Usage: $0 <model.gfc> <segments.txt> [xs|s|m|l|xl|xxl]" >&2
     exit 2
 fi
 
 MODEL="$1"
 SEGMENTS="$2"
-DIVISION="${3:-open}"
+DIVISION="${3:-xxl}"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 GFC_BIN="${ROOT_DIR}/gfc"
 

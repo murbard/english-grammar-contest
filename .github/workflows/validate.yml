@@ -45,9 +45,9 @@ jobs:
             [ -z "$file" ] && continue
             base="$(basename "$file" .gfc)"
             case "$base" in
-              tiny|small|medium|large|xl|open) ;;
+              xs|s|m|l|xl|xxl) ;;
               *)
-                echo "Error: $file must be named <division>.gfc (tiny|small|medium|large|xl|open)" >&2
+                echo "Error: $file must be named <division>.gfc (xs|s|m|l|xl|xxl)" >&2
                 exit 1
                 ;;
             esac

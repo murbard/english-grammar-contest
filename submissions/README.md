@@ -8,16 +8,18 @@ submissions/<team>/<division>.gfc
 
 where `<division>` is one of:
 
-- `tiny` (≤ 4,096 bytes / 4 KiB)
-- `small` (≤ 16,384 bytes / 16 KiB)
-- `medium` (≤ 65,536 bytes / 64 KiB)
-- `large` (≤ 262,144 bytes / 256 KiB)
+- `xs` (≤ 4,096 bytes / 4 KiB)
+- `s` (≤ 16,384 bytes / 16 KiB)
+- `m` (≤ 65,536 bytes / 64 KiB)
+- `l` (≤ 262,144 bytes / 256 KiB)
 - `xl` (≤ 1,048,576 bytes / 1 MiB)
-- `open` (≤ 4,194,304 bytes / 4 MiB)
+- `xxl` (≤ 4,194,304 bytes / 4 MiB)
 
 You may optionally include:
 - `submissions/<team>/<division>_states.tsv` — human-readable state labels (ignored by the judge)
 - `submissions/<team>/README.md` — notes on how you built or trained your grammar
+
+Please specify in your PR description (or `README.md`) the **model / tool used** to create the grammar (for example: `Codex Astra 6.3`, custom trainer, human-authored, etc.) so it can be shown on the leaderboard.
 
 ## What happens when you open a PR
 
