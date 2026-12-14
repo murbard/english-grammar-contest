@@ -9,7 +9,7 @@
 namespace gfc {
 
 // Contest size divisions (Section 1)
-enum class Division { Tiny, Small, Medium, Large, Open };
+enum class Division { Tiny, Small, Medium, Large, XL, Open };
 
 inline size_t division_max_bytes(Division d) {
     switch (d) {
@@ -17,9 +17,10 @@ inline size_t division_max_bytes(Division d) {
         case Division::Small:  return 16384;
         case Division::Medium: return 65536;
         case Division::Large:  return 262144;
-        case Division::Open:   return 1048576;
+        case Division::XL:     return 1048576;
+        case Division::Open:   return 4194304;
     }
-    return 1048576;
+    return 4194304;
 }
 
 // Grammar language limits (Section 2, v0.2)

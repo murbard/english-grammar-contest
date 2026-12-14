@@ -53,7 +53,7 @@
       <div class="card">
         <div class="card-title">Model Format</div>
         <div class="card-value">1 GFC File</div>
-        <div class="card-note">4 KiB to 1 MiB. Every space, capital letter, punctuation mark, and spelling comes from the grammar.</div>
+        <div class="card-note">4 KiB to 4 MiB. Every space, capital letter, punctuation mark, and spelling comes from the grammar.</div>
       </div>
       <div class="card">
         <div class="card-title">Reference Engine</div>
@@ -80,7 +80,8 @@
         <tr><td>Small</td><td class="num">16,384</td><td>16 KiB</td></tr>
         <tr><td>Medium</td><td class="num">65,536</td><td>64 KiB</td></tr>
         <tr><td>Large</td><td class="num">262,144</td><td>256 KiB</td></tr>
-        <tr><td>Open</td><td class="num">1,048,576</td><td>1 MiB</td></tr>
+        <tr><td>XL</td><td class="num">1,048,576</td><td>1 MiB</td></tr>
+        <tr><td>Open</td><td class="num">4,194,304</td><td>4 MiB</td></tr>
       </tbody>
     </table>
 
@@ -94,8 +95,8 @@
 make
 make test
 
-# Validate the 1 MiB Glide sample grammar
-./gfc validate examples/glide.gfc --division open
+# Validate the 1 MiB Glide sample grammar (XL division)
+./gfc validate examples/glide.gfc --division xl
 
 # Score it on the included 500-segment public training sample
 ./gfc score examples/glide.gfc data/sample_train.txt
@@ -106,10 +107,10 @@ make test
 # Draw unconditional samples from the grammar
 ./gfc sample examples/glide.gfc --seed 7 --count 5</code></pre>
 
-    <h2 id="sample">3. Sample Grammar: Glide (1 MiB Open Baseline)</h2>
+    <h2 id="sample">3. Sample Grammar: Glide (1 MiB XL Baseline)</h2>
     <p>
       To show what a real contest entry looks like, the repository ships <strong>Glide</strong>
-      (<code>examples/glide.gfc</code>), a 1,048,576-byte Open-division grammar with
+      (<code>examples/glide.gfc</code>), a 1,048,576-byte XL-division grammar with
       <strong>146,739 ground rules</strong> and <strong>26,869 reachable states</strong>, together with
       its optional human-readable state table (<code>examples/GLIDE_STATES.tsv</code>, which the judge never reads).
     </p>

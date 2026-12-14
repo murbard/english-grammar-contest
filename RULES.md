@@ -21,7 +21,8 @@ is 1,024 bytes. The limits include the header and every byte of model data.
 | Small | 16,384 |
 | Medium | 65,536 |
 | Large | 262,144 |
-| Open | 1,048,576 |
+| XL | 1,048,576 |
+| Open | 4,194,304 |
 
 Training tools and training compute are unrestricted. Only the grammar file
 runs through the judge. Submitters supply no executable code, decoder,
@@ -64,11 +65,10 @@ The judge compiles the schemas into ground rules before scoring.
 | Distinct ground states appearing in rules or the start state | 1–65,536 |
 | Outgoing ground rules per reachable state | 1–4,096 |
 
-Version 0.2 raises the production schema limit from 65,536 to 262,144.
-The division byte limits and wire format are unchanged. Each schema
-uses at least six bytes, so the Open byte limit always binds before
-the new schema limit. The limits on weights, states and expanded rules
-apply independently.
+Version 0.2 raises the production schema limit to 262,144 and extends the
+divisions up to 4 MiB (XL at 1 MiB, Open at 4 MiB). The wire format is
+unchanged. The limits on schemas, weights, states and expanded rules apply
+independently of the division byte cap.
 
 There are exactly three production forms.
 

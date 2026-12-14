@@ -6,7 +6,7 @@
 - **Public Training Set (`v0.2`):** https://github.com/murbard/english-grammar-contest/releases/tag/v0.2 (`train.txt.gz`, 5,170,501 segments, 627,051,602 code points)
 - **Secret Validation Commitment:** [`COMMITMENT.md`](COMMITMENT.md) (`sha256: cc0f3fc697fb25890adba5655706c7ad8581419a827fa725de5fdaab5121f685`)
 
-This repository contains the complete, audited C++17 reference judge and interpreter for the **GFC v1** binary grammar format ([`RULES.md`](RULES.md) v0.2), the static contest website ([`docs/`](docs/index.html), ready for GitHub Pages), the corpus preprocessor ([`tools/preprocess.py`](tools/preprocess.py)), and the **Glide** 1 MiB Open-division sample grammar ([`examples/glide.gfc`](examples/glide.gfc)).
+This repository contains the complete, audited C++17 reference judge and interpreter for the **GFC v1** binary grammar format ([`RULES.md`](RULES.md) v0.2), the static contest website ([`docs/`](docs/index.html), ready for GitHub Pages), the corpus preprocessor ([`tools/preprocess.py`](tools/preprocess.py)), and the **Glide** 1 MiB XL-division sample grammar ([`examples/glide.gfc`](examples/glide.gfc)).
 
 ## Repository layout
 
@@ -19,7 +19,7 @@ This repository contains the complete, audited C++17 reference judge and interpr
 | [`tools/run_judge.sh`](tools/run_judge.sh) | Linux cgroup v2 wrapper enforcing the 4 GiB memory cap with swap disabled |
 | [`Dockerfile`](Dockerfile) | Reproducible Ubuntu 24.04 judge container |
 | [`tests/test_gfc.py`](tests/test_gfc.py) | Comprehensive audit unit tests covering format, transforms, guards, cycles, contraction, and symbolic queries |
-| [`examples/glide.gfc`](examples/glide.gfc) | Sample 1 MiB Open-division grammar (146,739 ground rules, 26,869 reachable states) |
+| [`examples/glide.gfc`](examples/glide.gfc) | Sample 1 MiB XL-division grammar (146,739 ground rules, 26,869 reachable states) |
 | [`examples/GLIDE_STATES.tsv`](examples/GLIDE_STATES.tsv) | Optional human-readable state labels for inspecting Glide parses (never read by the judge) |
 | [`data/sample_train.txt`](data/sample_train.txt) | 500-segment public training sample for immediate local testing |
 | [`docs/`](docs/) | Static contest website (enable GitHub Pages on `/docs` to publish) |
@@ -48,7 +48,7 @@ make test
 ### Validate and score the Glide sample grammar
 
 ```sh
-./gfc validate examples/glide.gfc --division open
+./gfc validate examples/glide.gfc --division xl
 ./gfc score examples/glide.gfc data/sample_train.txt
 ```
 
@@ -62,7 +62,7 @@ VALID 1048576 bytes, 146739 ground rules (146739 reachable), 26869 states (26869
 To run with the exact 4 GiB Linux cgroup v2 memory cap (swap disabled):
 
 ```sh
-./tools/run_judge.sh examples/glide.gfc data/sample_train.txt open
+./tools/run_judge.sh examples/glide.gfc data/sample_train.txt xl
 ```
 
 ### Symbolic operations (Section 9)

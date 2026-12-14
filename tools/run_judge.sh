@@ -4,7 +4,7 @@
 set -euo pipefail
 
 if [ "$#" -lt 2 ]; then
-    echo "Usage: $0 <model.gfc> <segments.txt> [tiny|small|medium|large|open]" >&2
+    echo "Usage: $0 <model.gfc> <segments.txt> [tiny|small|medium|large|xl|open]" >&2
     exit 2
 fi
 

@@ -35,8 +35,9 @@ Division parse_division(const std::string& s) {
     if (s == "small") return Division::Small;
     if (s == "medium") return Division::Medium;
     if (s == "large") return Division::Large;
+    if (s == "xl") return Division::XL;
     if (s == "open") return Division::Open;
-    throw std::invalid_argument("Unknown division: " + s + " (expected tiny|small|medium|large|open)");
+    throw std::invalid_argument("Unknown division: " + s + " (expected tiny|small|medium|large|xl|open)");
 }
 
 std::string json_escape(const std::string& s) {
@@ -235,7 +236,7 @@ void print_usage() {
         "Usage: gfc <command> [options]\n"
         "\n"
         "Commands:\n"
-        "  validate <model.gfc> [--division tiny|small|medium|large|open]\n"
+        "  validate <model.gfc> [--division tiny|small|medium|large|xl|open]\n"
         "  score <model.gfc> <segments.txt> [--division ...] [--segments] [--exact]\n"
         "  parse <model.gfc> <segment> [--labels states.tsv]\n"
         "  forest <model.gfc> <segment>\n"
