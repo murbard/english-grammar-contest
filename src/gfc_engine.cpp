@@ -280,8 +280,7 @@ SegmentResult Engine::score_segment(const std::vector<uint32_t>& text, bool exac
     SegmentResult res;
     res.items = cur_items_;
     res.contributions = cur_contributions_;
-    res.over_budget = (cur_items_ > kMaxItemsPerChar * cur_n_) ||
-                      (cur_contributions_ > kMaxContributionsPerChar * cur_n_);
+    res.over_budget = (cur_contributions_ > kMaxContributionsPerChar * cur_n_);
 
     uint32_t start_slot = slot_[0];
     if (start_slot == 0 || !chart_[start_slot].has(cur_n_)) {

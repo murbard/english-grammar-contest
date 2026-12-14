@@ -164,8 +164,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
     g.domains.resize(num_types);
     for (uint32_t i = 0; i < num_types; ++i) {
         uint32_t d = r.u32();
-        if (d < 1 || d > kMaxValuesPerType) {
-            throw FormatError("Feature domain size out of range [1, 256]");
+        if (d < 1) {
+            throw FormatError("Feature domain size must be at least 1");
         }
         g.domains[i] = d;
     }
@@ -218,7 +218,7 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
         auto [it, inserted] = state_map.emplace(std::move(key), static_cast<uint32_t>(g.all_states.size()));
         if (inserted) {
             if (g.all_states.size() >= kMaxGroundStates) {
-                throw FormatError("Distinct ground state count exceeds 65,536");
+                throw FormatError("Distinct ground state count exceeds 262,144");
             }
             g.all_states.push_back(it->first);
         }
@@ -240,8 +240,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
     for (uint32_t si = 0; si < num_schemas; ++si) {
         uint32_t num_vars = r.u32();
-        if (num_vars > kMaxVarsPerSchema) {
-            throw FormatError("Schema variable count exceeds 32");
+        if (num_vars > r.size - r.pos) {
+            throw FormatError("Schema variable count exceeds remaining input");
         }
         std::vector<uint32_t> vars(num_vars);
         uint64_t schema_candidates = 1;
@@ -252,12 +252,12 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
             uint64_t dom = g.domains[tid];
             // Checked multiplication against kMaxCandidateAssignments
             if (schema_candidates > kMaxCandidateAssignments / dom) {
-                throw FormatError("Candidate variable assignments exceed 16,777,216");
+                throw FormatError("Candidate variable assignments exceed 67,108,864");
             }
             schema_candidates *= dom;
         }
         if (total_candidates > kMaxCandidateAssignments - schema_candidates) {
-            throw FormatError("Total candidate variable assignments exceed 16,777,216");
+            throw FormatError("Total candidate variable assignments exceed 67,108,864");
         }
         total_candidates += schema_candidates;
 
@@ -308,7 +308,7 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
                 gd.rhs = read_term(r, gd.type_id, g.domains, vars, true);
             } else {
                 uint32_t set_len = r.u32();
-                if (set_len < 1 || set_len > g.domains[gd.type_id]) {
+                if (set_len < 1 || set_len > g.domains[gd.type_id] || set_len > r.size - r.pos) {
                     throw FormatError("Membership guard set size out of range");
                 }
                 gd.values.resize(set_len);
@@ -372,7 +372,7 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
                 if (!check_guard(gd, env)) return;
             }
             if (g.all_rules.size() >= kMaxGroundRules) {
-                throw FormatError("Ground rule count exceeds 1,000,000");
+                throw FormatError("Ground rule count exceeds 4,000,000");
             }
             GroundRule rule;
             rule.id = static_cast<uint32_t>(g.all_rules.size());

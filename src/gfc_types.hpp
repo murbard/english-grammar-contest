@@ -24,19 +24,15 @@ inline size_t division_max_bytes(Division d) {
 }
 
 // Grammar language limits (Section 2, v0.2)
-// Object counts naturally bounded by the division byte limit (categories,
-// feature types, slots per category, guards, schemas, weights, literal length,
-// and per-state fanout) are not separately capped.
-inline constexpr uint32_t kMaxValuesPerType         = 256;
-inline constexpr uint32_t kMaxVarsPerSchema         = 32;
-inline constexpr uint64_t kMaxCandidateAssignments  = 16777216;
-inline constexpr uint32_t kMaxGroundRules           = 1000000;
-inline constexpr uint32_t kMaxGroundStates          = 65536;
+// Only expansion/resource-safety caps remain; all other object counts are
+// bounded naturally by the division byte limit and the 4 GiB memory cap.
+inline constexpr uint64_t kMaxCandidateAssignments  = 67108864;
+inline constexpr uint32_t kMaxGroundRules           = 4000000;
+inline constexpr uint32_t kMaxGroundStates          = 262144;
 inline constexpr uint32_t kMaxSegmentCodePoints     = 512;
 
 // Resource accounting limits (Section 8)
-inline constexpr int64_t kMaxItemsPerChar           = 4096;
-inline constexpr int64_t kMaxContributionsPerChar   = 100000;
+inline constexpr int64_t kMaxContributionsPerChar   = 250000;
 
 struct FormatError : std::runtime_error {
     using std::runtime_error::runtime_error;

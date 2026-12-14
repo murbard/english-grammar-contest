@@ -140,7 +140,7 @@ make test
       </thead>
       <tbody>
         <tr><td>Header</td><td>Four bytes: <code>47 46 43 01</code> (<code>GFC\x01</code>)</td></tr>
-        <tr><td>Types</td><td>List of domain sizes (each <code>1..256</code>; values are <code>0..d-1</code>)</td></tr>
+        <tr><td>Types</td><td>List of positive domain sizes (values are <code>0..d-1</code>)</td></tr>
         <tr><td>Categories</td><td>List of slot lists; each slot is a distinct type ID</td></tr>
         <tr><td>Weights</td><td>List of positive integer weights (each <code>1..4,294,967,295</code>)</td></tr>
         <tr><td>Start</td><td>One category occurrence with constant terms only</td></tr>
@@ -150,7 +150,7 @@ make test
 
     <h3>Schema record layout</h3>
     <ol>
-      <li><strong>Local variables:</strong> list of type IDs (<code>0..32</code>).</li>
+      <li><strong>Local variables:</strong> list of type IDs.</li>
       <li><strong>Parent occurrence:</strong> category ID followed by one term per slot (constant <code>k</code> encoded as <code>2k</code>; variable <code>j</code> encoded as <code>2j + 1</code>).</li>
       <li><strong>Rule kind &amp; payload:</strong>
         <ul>
@@ -191,12 +191,10 @@ make test
         <tr><th>Constraint</th><th class="num">Maximum</th></tr>
       </thead>
       <tbody>
-        <tr><td>Values per feature type / Local variables per schema</td><td class="num">256 / 32</td></tr>
-        <tr><td>Candidate assignments (before guards)</td><td class="num">16,777,216</td></tr>
-        <tr><td>Ground rules (after guards) / Distinct ground states</td><td class="num">1,000,000 / 65,536</td></tr>
+        <tr><td>Candidate assignments (before guards)</td><td class="num">67,108,864</td></tr>
+        <tr><td>Ground rules (after guards) / Distinct ground states</td><td class="num">4,000,000 / 262,144</td></tr>
         <tr><td>Judge memory per entry (Linux cgroup v2, swap off)</td><td class="num">4 GiB</td></tr>
-        <tr><td>Nonzero chart items per segment of length <em>n</em></td><td class="num">4,096 × <em>n</em></td></tr>
-        <tr><td>Inference contributions per segment of length <em>n</em></td><td class="num">100,000 × <em>n</em></td></tr>
+        <tr><td>Inference contributions per segment of length <em>n</em></td><td class="num">250,000 × <em>n</em></td></tr>
       </tbody>
     </table>
     <ul>

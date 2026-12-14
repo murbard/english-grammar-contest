@@ -52,22 +52,21 @@ The judge compiles the schemas into ground rules before scoring.
 | Start states | 1 |
 | Categories | ≥ 1 |
 | Feature types | ≥ 0 |
-| Values per feature type | 1–256 |
+| Values per feature type | ≥ 1 |
 | Distinct feature slots per category | ≥ 0 |
-| Typed local variables per schema | 0–32 |
+| Typed local variables per schema | ≥ 0 |
 | Guards per schema | ≥ 0 |
 | Production schemas in the file | ≥ 1 |
 | Named weight entries in the file | ≥ 1 |
 | Children per structural production | 1–2 |
 | Code points per terminal literal, before and after transformation | ≥ 1 |
-| Candidate variable assignments across all schemas, before guards | 1–16,777,216 |
-| Ground rules across all schemas, after guards | 1–1,000,000 |
-| Distinct ground states appearing in rules or the start state | 1–65,536 |
+| Candidate variable assignments across all schemas, before guards | 1–67,108,864 |
+| Ground rules across all schemas, after guards | 1–4,000,000 |
+| Distinct ground states appearing in rules or the start state | 1–262,144 |
 | Outgoing ground rules per reachable state | ≥ 1 |
 
 Counts marked `≥ 0` or `≥ 1` have no separate cap beyond the division byte
-limit. The wire format is unchanged, and the limits on candidate assignments,
-ground rules and distinct ground states apply independently of the byte cap.
+limit and the expansion limits above. The wire format is unchanged.
 
 There are exactly three production forms.
 
@@ -295,8 +294,7 @@ Exactly equal likelihoods share a rank. No secondary quality criterion applies.
 | Limit | Maximum |
 |---|---:|
 | Judge process memory per entry | 4,294,967,296 bytes |
-| Nonzero chart items per segment of length n | 4,096 × n |
-| Inference contributions per segment of length n | 100,000 × n |
+| Inference contributions per segment of length n | 250,000 × n |
 | Evaluation workers per entry | 1 |
 | Concurrent segments per entry | 1 |
 
