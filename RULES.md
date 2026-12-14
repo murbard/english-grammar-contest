@@ -1,6 +1,6 @@
 # English grammar contest rules v0.2
 
-**Lowest bits per Unicode code point wins within each size division.** The
+**Lowest bits per ASCII character (BPC) wins within each size division.** The
 judge checks eligibility, computes the score and ranks submissions automatically.
 There are no points for linguistic plausibility, feature names, readability,
 tree shape or performance on downstream tasks.
@@ -135,13 +135,15 @@ An absent mapping leaves a code point unchanged.
 | 2 | Uppercase the first code point and lowercase the remainder |
 | 3 | Uppercase every code point |
 
-The alphabet consists of the 1,112,064 Unicode scalar values excluding
-U+000A and U+000D, leaving 1,112,062 allowed values. Both the stored and
-emitted literals must use this alphabet. Matching is exact after the selected
-transformation. The judge supplies no tokenizer or automatic spaces.
-Concatenate terminal yields in child order. The grammar generates every
-space, capital letter, punctuation mark and spelling. There is no wildcard
-or free unknown-word token. Empty productions are forbidden.
+All contest corpora (public training and hidden evaluation) consist strictly of
+the **95 printable ASCII characters (`0x20` through `0x7E`)**. The binary wire
+format permits general UTF-8 scalar values (excluding U+000A and U+000D), though
+any terminal containing non-ASCII characters can never match a contest segment.
+Matching is exact after the selected transformation. The judge supplies no
+tokenizer or automatic spaces. Concatenate terminal yields in child order. The
+grammar generates every space, capital letter, punctuation mark and spelling.
+There is no wildcard or free unknown-word token. Empty productions are
+forbidden.
 
 ## 4. Probability and termination
 
@@ -256,10 +258,11 @@ commitment and reproduce every score.
   its only set member. Drop a hidden candidate if its Jaccard similarity
   with any public segment or previously accepted hidden segment is at
   least 0.80. Process candidates in manifest order and then reading order.
-- Retain at least 1,000,000 hidden code points after filtering. Check the
-  work, author and genre minima on the retained data. Serialize segments
-  as UTF-8 without a byte order mark, with one LF after every segment.
-  These separator bytes are outside the scored text.
+- Retain at least 1,000,000 hidden printable ASCII characters after filtering.
+  Check the work, author and genre minima on the retained data. Project all
+  segments to printable ASCII (`0x20`–`0x7E`) and serialize without a byte order
+  mark, with one LF (`0x0A`) after every segment. These separator bytes are
+  outside the scored text.
 
 The same segments, order and boundaries apply to every entry. Each segment
 starts an independent derivation from the start state. The judge never

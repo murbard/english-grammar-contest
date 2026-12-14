@@ -30,7 +30,7 @@
       <p class="lead">
         Submit a single binary file defining a probabilistic context-free grammar with typed features.
         No neural weights, no executable code, no external dictionaries, no cross-sentence state.
-        <strong>Lowest bits per Unicode code point (BPC)</strong> on the secret validation set wins each size division.
+        <strong>Lowest bits per ASCII character (BPC)</strong> on the secret validation set wins each size division.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/murbard/english-grammar-contest">View on GitHub</a>
@@ -44,7 +44,7 @@
       <div class="card">
         <div class="card-title">Objective</div>
         <div class="card-value">Lowest BPC</div>
-        <div class="card-note">Exact marginal probability summed over all derivations, divided by Unicode code points.</div>
+        <div class="card-note">Exact marginal probability summed over all derivations, divided by ASCII characters (<code>0x20</code>–<code>0x7E</code>).</div>
       </div>
       <div class="card">
         <div class="card-title">Prize</div>
@@ -65,8 +65,8 @@
 
     <h2 id="leaderboard">Leaderboard</h2>
     <p>
-      Permanent rolling leaderboard ranked by lowest <strong>bits per Unicode code point (BPC)</strong>
-      on the frozen secret validation set (<code>hidden_eval.txt</code>, 5,179 segments, 1,825,450 code points).
+      Permanent rolling leaderboard ranked by lowest <strong>bits per ASCII character (BPC)</strong>
+      on the frozen secret validation set (<code>hidden_eval.txt</code>, 5,185 segments, 1,825,525 printable ASCII characters).
       There is no deadline—beat any division record at any time to claim the top spot.
     </p>
     <table>
@@ -148,7 +148,7 @@ make test
       <em>"She saw an elephant."</em>).
     </p>
     <pre><code>$ ./gfc score examples/glide.gfc data/sample_train.txt
-500 segments, 59996 code points, 1.418126 BPC, peak items/cp 1584.191011, peak contributions/cp 3696.046122, unparsed 0, over budget 0</code></pre>
+500 segments, 59904 code points, 1.587866 BPC, peak items/cp 2415.847619, peak contributions/cp 5513.985714, unparsed 0, over budget 0</code></pre>
     <div class="callout">
       <strong>Inspecting parses:</strong> Every accepted grammar automatically supports seven symbolic
       operations in the reference CLI: <code>score</code>, <code>parse</code>, <code>forest</code>,
@@ -234,24 +234,23 @@ make test
     <h2 id="data">6. Public Training Set &amp; Secret Validation Set</h2>
     <h3>Public training set</h3>
     <ul>
-      <li><strong>Quick-start sample:</strong> <code>data/sample_train.txt</code> (500 normalized English segments) is included directly in the repository so you can test immediately.</li>
-      <li><strong>Full public training set:</strong> Download the full normalized training archive from the repository's <strong>GitHub Releases</strong> page (UTF-8, one LF-delimited segment of 1–512 code points per line, preprocessed with <code>tools/preprocess.py</code>).</li>
+      <li><strong>Quick-start sample:</strong> <code>data/sample_train.txt</code> (500 normalized printable-ASCII English segments) is included directly in the repository so you can test immediately.</li>
+      <li><strong>Full public training set:</strong> Download <code>train.txt.gz</code> (100% printable ASCII <code>0x20</code>–<code>0x7E</code>, 5,170,501 LF-delimited segments of 1–512 characters) from the repository's <a href="https://github.com/murbard/english-grammar-contest/releases/tag/v0.2"><strong>GitHub Releases</strong></a> page.</li>
     </ul>
 
     <h3>Secret validation set</h3>
     <p>
-      Final rankings are computed on a held-out English validation set of at least
-      <strong>1,000,000 Unicode code points</strong> spanning at least 12 works, 12 authors, and
-      3 genres, normalized and deduplicated against the public training set with
-      <code>tools/preprocess.py</code> (Unicode 16.0.0 NFC, 1–512 code points, 12-code-point
-      casefolded Jaccard &lt; 0.80).
+      Final rankings are computed on a held-out, <strong>100% printable ASCII (<code>0x20</code>–<code>0x7E</code>)</strong>
+      English validation set of <strong>1,825,525 characters</strong> (5,185 segments) spanning 15 works,
+      15 disjoint authors, and 4 genres, verified to have zero matches against the public training set at
+      12-character casefolded Jaccard &ge; 0.80.
     </p>
     <div class="callout">
-      <strong>Anti-leakage policy:</strong> The secret validation set (5,179 segments, 1,825,450 code points,
+      <strong>Anti-leakage policy:</strong> The secret validation set (5,185 segments, 1,825,525 printable ASCII characters,
       15 works, 15 disjoint authors, 4 genres) is assembled independently and kept completely outside this
       repository. Neither its text nor its source list is disclosed while benchmark <code>v0.2</code> is active.<br><br>
       <strong>Frozen SHA-256 commitment (<code>hidden_eval.txt</code>):</strong><br>
-      <code>cc0f3fc697fb25890adba5655706c7ad8581419a827fa725de5fdaab5121f685</code>
+      <code>81f0dd78b4831fe83236e9773689ee17d239b65403294ec8bd78fbca264f3599</code>
       (see <a href="https://github.com/murbard/english-grammar-contest/blob/main/COMMITMENT.md"><code>COMMITMENT.md</code></a>).
     </div>
 

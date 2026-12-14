@@ -1,10 +1,10 @@
 # The English Grammar Contest
 
-**Lowest bits per Unicode code point (BPC) wins within each size division. Permanent leaderboard, no deadline, no prize—just glory.**
+**Lowest bits per ASCII character (BPC) wins within each size division. Permanent leaderboard, no deadline, no prize—just glory.**
 
 - **Website:** https://murbard.github.io/english-grammar-contest/
-- **Public Training Set (`v0.2`):** https://github.com/murbard/english-grammar-contest/releases/tag/v0.2 (`train.txt.gz`, 5,170,501 segments, 627,051,602 code points)
-- **Secret Validation Commitment:** [`COMMITMENT.md`](COMMITMENT.md) (`sha256: cc0f3fc697fb25890adba5655706c7ad8581419a827fa725de5fdaab5121f685`)
+- **Public Training Set (`v0.2`, 100% printable ASCII):** https://github.com/murbard/english-grammar-contest/releases/tag/v0.2 (`train.txt.gz`, 5,170,501 segments, 627,051,602 characters)
+- **Secret Validation Commitment (`v0.2`, 100% printable ASCII):** [`COMMITMENT.md`](COMMITMENT.md) (`sha256: 81f0dd78b4831fe83236e9773689ee17d239b65403294ec8bd78fbca264f3599`)
 
 This repository contains the complete, audited C++17 reference judge and interpreter for the **GFC v1** binary grammar format ([`RULES.md`](RULES.md) v0.2), the static contest website ([`docs/`](docs/index.html), ready for GitHub Pages), the corpus preprocessor ([`tools/preprocess.py`](tools/preprocess.py)), and the **Glide** 1 MiB XL-division sample grammar ([`examples/glide.gfc`](examples/glide.gfc)).
 
@@ -56,7 +56,7 @@ Expected output:
 
 ```text
 VALID 1048576 bytes, 146739 ground rules (146739 reachable), 26869 states (26869 reachable)
-500 segments, 59996 code points, 1.418126 BPC, peak items/cp 1584.191011, peak contributions/cp 3696.046122, unparsed 0, over budget 0
+500 segments, 59904 code points, 1.587866 BPC, peak items/cp 2415.847619, peak contributions/cp 5513.985714, unparsed 0, over budget 0
 ```
 
 To run with the exact 4 GiB Linux cgroup v2 memory cap (swap disabled):
