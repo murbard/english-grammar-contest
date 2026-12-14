@@ -34,10 +34,12 @@ and descriptions for interpreting parses. This table is outside the entry
 and counts for zero bytes. The judge never reads it. Decoding, parsing and
 scoring must work with the grammar file alone.
 
-Each registered team may replace its entry once per division per 24-hour
-period. The last entry received in each division before the published UTC
-deadline is final. Only final entries run on the hidden corpus, once each.
-No hidden scores are returned before submissions close.
+This is a permanent contest with a live leaderboard and no submission
+deadline. There is no cash prize—only glory. Each team may submit or replace
+its entry at most once per division per 24-hour period. Each eligible entry
+is scored once on the hidden evaluation set and ranked on the public
+leaderboard; only the aggregate BPC score (never per-segment losses or hidden
+text) is returned.
 
 ## 2. Grammar language
 
@@ -228,10 +230,12 @@ weight of 1 and one terminal rule emitting lowercase `a` with probability 1.
 
 ## 6. Corpus and evaluation
 
-The organizers publish the training and development data, split manifest
-format, preprocessing code, judge version and SHA-256 commitment to the
-hidden evaluation file before accepting entries. Publish the hidden file and
-manifest after judging so anyone can reproduce the rankings.
+The organizers publish the training data, preprocessing code, judge version
+and SHA-256 commitment to the hidden evaluation file before accepting entries.
+The hidden file remains secret while benchmark v0.2 is active so the
+leaderboard stays uncontaminated; if this benchmark version is ever retired,
+the hidden file and its manifest will be published so anyone can verify the
+commitment and reproduce every score.
 
 - Assign each work to exactly one split. Author IDs in the hidden split
   must be absent from both public splits. Match IDs using the published

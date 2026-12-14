@@ -1,6 +1,6 @@
 # The English Grammar Contest
 
-**Lowest bits per Unicode code point (BPC) wins within each size division. No prize, just glory.**
+**Lowest bits per Unicode code point (BPC) wins within each size division. Permanent leaderboard, no deadline, no prize—just glory.**
 
 - **Website:** https://murbard.github.io/english-grammar-contest/
 - **Public Training Set (`v0.2`):** https://github.com/murbard/english-grammar-contest/releases/tag/v0.2 (`train.txt.gz`, 5,170,501 segments, 627,051,602 code points)
@@ -92,7 +92,7 @@ Every valid `.gfc` grammar supports all seven symbolic queries out of the box:
 ## Public training set & secret validation set
 
 - **Public training set:** A 500-segment sample is included in [`data/sample_train.txt`](data/sample_train.txt). Upload the full normalized public training split as a **GitHub Release asset** (not committed directly to Git or Git LFS).
-- **Secret validation set:** Kept completely outside this repository. Only its SHA-256 commitment is published in [`COMMITMENT.md`](COMMITMENT.md) before submissions open; the full file is released after judging closes so anyone can reproduce every ranking.
+- **Secret validation set:** Kept completely outside this repository while benchmark `v0.2` is active so the rolling leaderboard stays uncontaminated. Its frozen SHA-256 commitment is published in [`COMMITMENT.md`](COMMITMENT.md).
 
 ## Publishing the website on GitHub Pages
 

@@ -7,7 +7,8 @@ code points, preprocessed with [`tools/preprocess.py`](tools/preprocess.py) per
 training set (`v0.2` release) at 12-code-point casefolded Jaccard `< 0.80`.
 
 Neither the text nor the source provenance of the hidden validation set is
-disclosed before judging closes. After judging closes, the exact hidden file
+disclosed while benchmark `v0.2` is active, so the rolling leaderboard stays
+uncontaminated. If benchmark `v0.2` is ever retired, the exact hidden file
 and its manifest will be published so anyone can verify the SHA-256 digest
 below and reproduce every score.
 
