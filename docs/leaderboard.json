@@ -51,6 +51,7 @@
     {
       "entry": "Glide",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/examples/glide.gfc",
+      "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/examples/GLIDE_STATES.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
@@ -63,6 +64,7 @@
     {
       "entry": "Ongoing",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl.gfc",
+      "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",

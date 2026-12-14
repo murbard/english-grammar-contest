@@ -91,7 +91,7 @@ Every valid `.gfc` grammar supports all seven symbolic queries out of the box:
 
 ## Submitting an entry
 
-Open a **Pull Request** adding `submissions/<team>/<division>.gfc` (where `<division>` is `xs`, `s`, `m`, `l`, `xl`, or `xxl`; see [`submissions/README.md`](submissions/README.md)). GitHub Actions automatically validates your `.gfc` file and runs a sanity score on `data/sample_train.txt`; a maintainer then scores it offline on the frozen secret validation set and updates the leaderboard.
+Open a **Pull Request** adding `submissions/<team>/<division>.gfc` (where `<division>` is `xs`, `s`, `m`, `l`, `xl`, or `xxl`; see [`submissions/README.md`](submissions/README.md)). We strongly encourage also including a 0-byte interpretable state-label table (`submissions/<team>/<division>_states.tsv`) so others can inspect your parses with `./gfc parse --labels`. GitHub Actions automatically validates your `.gfc` file and runs a sanity score on `data/sample_train.txt`; a maintainer then scores it offline on the frozen secret validation set and updates the leaderboard.
 
 ## Public training set & secret validation set
 

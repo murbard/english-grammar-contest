@@ -256,7 +256,8 @@ make test
     <h2 id="submit">7. How to Submit</h2>
     <ol>
       <li>Validate your grammar locally with <code>./gfc validate my_model.gfc --division &lt;div&gt;</code> and test it on <code>data/sample_train.txt</code> (or via <code>./tools/run_judge.sh</code> to verify the 4 GiB memory cap).</li>
-      <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;handle&gt;/&lt;league&gt;.gfc</code> (where <code>&lt;league&gt;</code> is one of <code>xs</code>, <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code>, or <code>xxl</code>), plus an optional <code>&lt;league&gt;_states.tsv</code> label table. Please note in your PR description (or <code>submissions/&lt;handle&gt;/README.md</code>) the <strong>model / tool used</strong> to build the grammar (e.g., <code>Codex Astra 6.3</code>, custom Python/C++, human-crafted, etc.).</li>
+      <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;handle&gt;/&lt;league&gt;.gfc</code> (where <code>&lt;league&gt;</code> is one of <code>xs</code>, <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code>, or <code>xxl</code>). Please note in your PR description (or <code>submissions/&lt;handle&gt;/README.md</code>) the <strong>model / tool used</strong> to build the grammar (e.g., <code>Codex Astra 6.3</code>, custom Python/C++, human-crafted, etc.).</li>
+      <li><strong>Strongly encouraged (counts for 0 bytes):</strong> include an interpretable state-label table <code>submissions/&lt;handle&gt;/&lt;league&gt;_states.tsv</code> mapping numeric state IDs to human-readable names and descriptions (see <code>examples/GLIDE_STATES.tsv</code>). The judge never reads this file and it does not count toward your league byte cap, but it lets everyone inspect and learn from your parse trees via <code>./gfc parse --labels</code> and is linked right on the leaderboard.</li>
       <li>GitHub Actions automatically validates your grammar and runs a sanity check on <code>data/sample_train.txt</code>. Once CI passes, a maintainer scores it offline against the frozen secret validation set, updates the leaderboard, and merges your PR. There is no deadline (limit: one update per team per division per 24 hours).</li>
     </ol>
   </main>
@@ -293,9 +294,12 @@ make test
         for (let rank = 1; rank <= 10; rank++) {
           const e = entries[rank - 1];
           if (e) {
-            const modelHtml = e.url
+            const labelsLink = e.labels_url
+              ? ` <a href="${esc(e.labels_url)}" style="font-size:0.82em;color:var(--muted)">(labels)</a>`
+              : "";
+            const modelHtml = (e.url
               ? `<a href="${esc(e.url)}">${esc(e.entry)}</a>`
-              : esc(e.entry);
+              : esc(e.entry)) + labelsLink;
             const teamHtml = e.team_url
               ? `<a href="${esc(e.team_url)}">${esc(e.team)}</a>`
               : esc(e.team);

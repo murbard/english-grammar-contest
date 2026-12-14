@@ -15,9 +15,9 @@ where `<division>` is one of:
 - `xl` (≤ 1,048,576 bytes / 1 MiB)
 - `xxl` (≤ 4,194,304 bytes / 4 MiB)
 
-You may optionally include:
-- `submissions/<team>/<division>_states.tsv` — human-readable state labels (ignored by the judge)
-- `submissions/<team>/README.md` — notes on how you built or trained your grammar
+**Strongly encouraged (0 bytes toward your league cap):**
+- `submissions/<team>/<division>_states.tsv` — tab-separated table mapping numeric reachable state IDs to human-readable labels and descriptions (see [`examples/GLIDE_STATES.tsv`](../examples/GLIDE_STATES.tsv) for the format). The judge never reads this file and it counts for **0 bytes**, but it makes your parse trees human-interpretable with `./gfc parse --labels` and is linked directly on the leaderboard.
+- `submissions/<team>/README.md` — notes on how you built or trained your grammar.
 
 Please specify in your PR description (or `README.md`) the **model / tool used** to create the grammar (for example: `Codex Astra 6.3`, custom trainer, human-authored, etc.) so it can be shown on the leaderboard.
 
