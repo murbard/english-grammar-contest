@@ -430,14 +430,17 @@ make test
           svg += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>`;
         }
 
-        // Scatter points + labels
+        // Scatter points + labels (flip label left near right edge to avoid clipping)
         allPts.forEach((p, idx) => {
           const cx = sx(p.bytes);
           const cy = sy(p.bpcNum);
           const col = colors[p.league] || "var(--accent)";
+          const flipLeft = cx > W - 160;
+          const tx = flipLeft ? cx - 9 : cx + 9;
+          const anchor = flipLeft ? "end" : "start";
           svg += `<circle class="pt" data-idx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="2" style="cursor:pointer"/>`;
-          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.entry)}</text>`;
-          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy + 7).toFixed(1)}" font-size="10" fill="var(--muted)">${esc(p.bpc)} BPC</text>`;
+          svg += `<text x="${tx.toFixed(1)}" y="${(cy - 6).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.entry)}</text>`;
+          svg += `<text x="${tx.toFixed(1)}" y="${(cy + 7).toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="var(--muted)">${esc(p.bpc)} BPC</text>`;
         });
 
         svg += `</svg>`;

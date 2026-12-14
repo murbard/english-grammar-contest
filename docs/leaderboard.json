@@ -59,5 +59,16 @@
       "date": "2026-12-14"
     }
   ],
-  "XXL": []
+  "XXL": [
+    {
+      "entry": "Ongoing",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 4189070,
+      "bpc": "1.617605",
+      "date": "2026-12-14"
+    }
+  ]
 }
