@@ -67,7 +67,7 @@
     <p>
       Permanent rolling Top 10 leaderboard for each league, ranked by lowest
       <strong>bits per ASCII character (BPC)</strong> on the frozen secret validation set
-      (<code>hidden_eval.txt</code>, 5,185 segments, 1,825,525 printable ASCII characters).
+      (<code>hidden_eval.txt</code>, 8,273 segments, 1,270,226 clean-prose ASCII characters).
       There is no deadline—beat any entry to climb the board.
     </p>
     <div class="league-tabs" role="tablist" aria-label="League leaderboards">
@@ -230,17 +230,18 @@ make test
 
     <h3>Secret validation set</h3>
     <p>
-      Final rankings are computed on a held-out, <strong>100% printable ASCII (<code>0x20</code>–<code>0x7E</code>)</strong>
-      English validation set of <strong>1,825,525 characters</strong> (5,185 segments) spanning 15 works,
-      15 disjoint authors, and 4 genres, verified to have zero matches against the public training set at
+      Final rankings are computed on a held-out, <strong>74-character clean-prose ASCII</strong>
+      (<code> !"'(),-.0123456789:;?A-Za-z</code>) English validation set of
+      <strong>1,270,226 characters</strong> (8,273 segments) spanning 16 works,
+      16 disjoint authors, and 4 genres, verified to have zero matches against the public training set at
       12-character casefolded Jaccard &ge; 0.80.
     </p>
     <div class="callout">
-      <strong>Anti-leakage policy:</strong> The secret validation set (5,185 segments, 1,825,525 printable ASCII characters,
-      15 works, 15 disjoint authors, 4 genres) is assembled independently and kept completely outside this
+      <strong>Anti-leakage policy:</strong> The secret validation set (8,273 segments, 1,270,226 clean-prose ASCII characters,
+      16 works, 16 disjoint authors, 4 genres) is assembled independently and kept completely outside this
       repository. Neither its text nor its source list is disclosed while benchmark <code>v0.2</code> is active.<br><br>
       <strong>Frozen SHA-256 commitment (<code>hidden_eval.txt</code>):</strong><br>
-      <code>81f0dd78b4831fe83236e9773689ee17d239b65403294ec8bd78fbca264f3599</code>
+      <code>2ebdf8e87f75bd0b9a5b866e7c3cb34770364eb126188d90ed5b65e7912ff379</code>
       (see <a href="https://github.com/murbard/english-grammar-contest/blob/main/COMMITMENT.md"><code>COMMITMENT.md</code></a>).
     </div>
 

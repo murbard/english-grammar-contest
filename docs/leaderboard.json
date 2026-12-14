@@ -3,6 +3,17 @@
   "S": [],
   "M": [],
   "L": [],
-  "XL": [],
+  "XL": [
+    {
+      "entry": "Glide",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/examples/glide.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 1048576,
+      "bpc": "1.650569",
+      "date": "2026-12-14"
+    }
+  ],
   "XXL": []
 }

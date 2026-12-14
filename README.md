@@ -4,7 +4,7 @@
 
 - **Website:** https://murbard.github.io/english-grammar-contest/
 - **Public Training Set (`v0.2`, 100% printable ASCII):** https://github.com/murbard/english-grammar-contest/releases/tag/v0.2 (`train.txt.gz`, 5,170,501 segments, 627,051,602 characters)
-- **Secret Validation Commitment (`v0.2`, 100% printable ASCII):** [`COMMITMENT.md`](COMMITMENT.md) (`sha256: 81f0dd78b4831fe83236e9773689ee17d239b65403294ec8bd78fbca264f3599`)
+- **Secret Validation Commitment (`v0.2`, 74-char ASCII):** [`COMMITMENT.md`](COMMITMENT.md) (`sha256: 2ebdf8e87f75bd0b9a5b866e7c3cb34770364eb126188d90ed5b65e7912ff379`)
 
 This repository contains the complete, audited C++17 reference judge and interpreter for the **GFC v1** binary grammar format ([`RULES.md`](RULES.md) v0.2), the static contest website ([`docs/`](docs/index.html), ready for GitHub Pages), the corpus preprocessor ([`tools/preprocess.py`](tools/preprocess.py)), and the **Glide** 1 MiB XL-division sample grammar ([`examples/glide.gfc`](examples/glide.gfc)).
 

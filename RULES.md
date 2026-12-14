@@ -135,15 +135,15 @@ An absent mapping leaves a code point unchanged.
 | 2 | Uppercase the first code point and lowercase the remainder |
 | 3 | Uppercase every code point |
 
-All contest corpora (public training and hidden evaluation) consist strictly of
-the **95 printable ASCII characters (`0x20` through `0x7E`)**. The binary wire
+All contest corpora (public training and hidden evaluation) use the **74-character
+clean-prose ASCII alphabet** (` !"'(),-.0123456789:;?A-Za-z`). The binary wire
 format permits general UTF-8 scalar values (excluding U+000A and U+000D), though
-any terminal containing non-ASCII characters can never match a contest segment.
-Matching is exact after the selected transformation. The judge supplies no
-tokenizer or automatic spaces. Concatenate terminal yields in child order. The
-grammar generates every space, capital letter, punctuation mark and spelling.
-There is no wildcard or free unknown-word token. Empty productions are
-forbidden.
+any terminal containing characters outside this 74-character ASCII set can never
+match a contest segment. Matching is exact after the selected transformation.
+The judge supplies no tokenizer or automatic spaces. Concatenate terminal yields
+in child order. The grammar generates every space, capital letter, punctuation
+mark and spelling. There is no wildcard or free unknown-word token. Empty
+productions are forbidden.
 
 ## 4. Probability and termination
 
