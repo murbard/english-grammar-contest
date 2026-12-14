@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The English Grammar Contest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">English Grammar Contest</a>
+      <nav>
+        <a href="#divisions">Divisions</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#sample">Sample Grammar</a>
+        <a href="#format">Binary Format</a>
+        <a href="#rules">Rules</a>
+        <a href="#data">Data</a>
+        <a href="#submit">Submit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="badge">Spec v0.2 · Open Source Judge · No Prize, Just Glory</div>
+      <h1>Compress English with a pure probabilistic grammar.</h1>
+      <p class="lead">
+        Submit a single binary file defining a probabilistic context-free grammar with typed features.
+        No neural weights, no executable code, no external dictionaries, no cross-sentence state.
+        <strong>Lowest bits per Unicode code point (BPC)</strong> on the secret validation set wins each size division.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/murbard/english-grammar-contest">View on GitHub</a>
+        <a class="btn" href="https://github.com/murbard/english-grammar-contest/releases/tag/v0.2">Download Training Set (v0.2)</a>
+        <a class="btn" href="#sample">Glide Baseline (1 MiB)</a>
+        <a class="btn" href="#format">Binary Format</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Objective</div>
+        <div class="card-value">Lowest BPC</div>
+        <div class="card-note">Exact marginal probability summed over all derivations, divided by Unicode code points.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Prize</div>
+        <div class="card-value">Pure Glory</div>
+        <div class="card-note">No cash prize—just a permanent place on the leaderboard and a reproducible science benchmark.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Model Format</div>
+        <div class="card-value">1 GFC File</div>
+        <div class="card-note">4 KiB to 1 MiB. Every space, capital letter, punctuation mark, and spelling comes from the grammar.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Reference Engine</div>
+        <div class="card-value">Audited C++17</div>
+        <div class="card-note">Exact bottom-up chart, certified 128-bit MPFR intervals, GMP termination proof, full symbolic queries.</div>
+      </div>
+    </div>
+
+    <h2 id="divisions">1. Size Divisions</h2>
+    <p>
+      An entry is one binary <code>.gfc</code> file and one chosen division (1 KiB = 1,024 bytes).
+      Training compute and training tools are unrestricted; only the grammar file runs through the judge.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Division</th>
+          <th class="num">Maximum Size (bytes)</th>
+          <th>Human Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tiny</td><td class="num">4,096</td><td>4 KiB</td></tr>
+        <tr><td>Small</td><td class="num">16,384</td><td>16 KiB</td></tr>
+        <tr><td>Medium</td><td class="num">65,536</td><td>64 KiB</td></tr>
+        <tr><td>Large</td><td class="num">262,144</td><td>256 KiB</td></tr>
+        <tr><td>Open</td><td class="num">1,048,576</td><td>1 MiB</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="quickstart">2. Quick Start</h2>
+    <p>
+      The public repository includes the clean, audited C++17 reference judge (<code>gfc</code>),
+      unit tests, corpus preprocessor, and the <strong>Glide</strong> 1 MiB baseline grammar.
+      Requires <code>g++</code> (C++17), <code>libgmp-dev</code>, and <code>libmpfr-dev</code>.
+    </p>
+    <pre><code># Build and run the audit test suite
+make
+make test
+
+# Validate the 1 MiB Glide sample grammar
+./gfc validate examples/glide.gfc --division open
+
+# Score it on the included 500-segment public training sample
+./gfc score examples/glide.gfc data/sample_train.txt
+
+# Inspect the highest-probability parse tree (with optional human state labels)
+./gfc parse examples/glide.gfc "She saw an elephant." --labels examples/GLIDE_STATES.tsv
+
+# Draw unconditional samples from the grammar
+./gfc sample examples/glide.gfc --seed 7 --count 5</code></pre>
+
+    <h2 id="sample">3. Sample Grammar: Glide (1 MiB Open Baseline)</h2>
+    <p>
+      To show what a real contest entry looks like, the repository ships <strong>Glide</strong>
+      (<code>examples/glide.gfc</code>), a 1,048,576-byte Open-division grammar with
+      <strong>146,739 ground rules</strong> and <strong>26,869 reachable states</strong>, together with
+      its optional human-readable state table (<code>examples/GLIDE_STATES.tsv</code>, which the judge never reads).
+    </p>
+    <p>
+      Glide models register, latent phrase topics, subject–verb number agreement, and phonological
+      article selection (e.g., grouping <code>" an "</code> with a vowel-initial head in
+      <em>"She saw an elephant."</em>).
+    </p>
+    <pre><code>$ ./gfc score examples/glide.gfc data/sample_train.txt
+500 segments, 59996 code points, 1.418126 BPC, peak items/cp 1584.191011, peak contributions/cp 3696.046122, unparsed 0, over budget 0</code></pre>
+    <div class="callout">
+      <strong>Inspecting parses:</strong> Every accepted grammar automatically supports seven symbolic
+      operations in the reference CLI: <code>score</code>, <code>parse</code>, <code>forest</code>,
+      <code>posterior</code>, <code>expected-counts</code>, <code>sample</code>, and <code>condition</code>.
+    </div>
+
+    <h2 id="format">4. Binary File Format (<code>GFC\x01</code>)</h2>
+    <p>
+      There is no compression wrapper, padding, metadata, or executable section. All integers except
+      the four header bytes use <strong>shortest-form unsigned LEB128</strong> (at most 5 bytes,
+      value in <code>0 .. 4,294,967,295</code>). Lists begin with an element count unless implied.
+      IDs start at <code>0</code> in declaration order.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Field (in order)</th><th>Encoding</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Header</td><td>Four bytes: <code>47 46 43 01</code> (<code>GFC\x01</code>)</td></tr>
+        <tr><td>Types</td><td>List of domain sizes (each <code>1..256</code>; values are <code>0..d-1</code>)</td></tr>
+        <tr><td>Categories</td><td>List of slot lists; each slot is a distinct type ID (<code>0..16</code> slots)</td></tr>
+        <tr><td>Weights</td><td>List of positive integer weights (each <code>1..4,294,967,295</code>)</td></tr>
+        <tr><td>Start</td><td>One category occurrence with constant terms only</td></tr>
+        <tr><td>Schemas</td><td>List of schema records (see below)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Schema record layout</h3>
+    <ol>
+      <li><strong>Local variables:</strong> list of type IDs (<code>0..32</code>).</li>
+      <li><strong>Parent occurrence:</strong> category ID followed by one term per slot (constant <code>k</code> encoded as <code>2k</code>; variable <code>j</code> encoded as <code>2j + 1</code>).</li>
+      <li><strong>Rule kind &amp; payload:</strong>
+        <ul>
+          <li><code>0</code> (terminal): transform ID (<code>0</code>=identity, <code>1</code>=lower, <code>2</code>=title-first/lower-rest, <code>3</code>=upper using Unicode 16.0.0 simple single-code-point mappings), UTF-8 byte count (<code>1..256</code>), strict UTF-8 bytes (<code>1..64</code> code points excluding U+000A and U+000D).</li>
+          <li><code>1</code> (unary): one child occurrence.</li>
+          <li><code>2</code> (binary): two child occurrences in left-to-right order.</li>
+        </ul>
+      </li>
+      <li><strong>Guards (<code>0..64</code>):</strong> operator ID (<code>0</code>=eq, <code>1</code>=neq, <code>2</code>=membership), type ID, first term, then either a second term (ops 0/1) or a strictly increasing list of domain values (op 2).</li>
+      <li><strong>Weight index:</strong> index into the Weights table.</li>
+    </ol>
+
+    <h3>Minimal 19-byte example</h3>
+    <p>One category with zero slots, one weight of 1, and one terminal rule emitting <code>"a"</code> with probability 1:</p>
+    <div class="hex-grid">
+      <div class="hex-cell">47 46 43 01<span>Header</span></div>
+      <div class="hex-cell">00<span>0 types</span></div>
+      <div class="hex-cell">01 00<span>1 cat, 0 slots</span></div>
+      <div class="hex-cell">01 01<span>1 weight = 1</span></div>
+      <div class="hex-cell">00<span>Start = cat 0</span></div>
+      <div class="hex-cell">01<span>1 schema</span></div>
+      <div class="hex-cell">00<span>0 vars</span></div>
+      <div class="hex-cell">00<span>Parent = cat 0</span></div>
+      <div class="hex-cell">00<span>Kind 0 (term)</span></div>
+      <div class="hex-cell">00<span>Transform 0</span></div>
+      <div class="hex-cell">01 61<span>1 byte: "a"</span></div>
+      <div class="hex-cell">00<span>0 guards</span></div>
+      <div class="hex-cell">00<span>Weight idx 0</span></div>
+    </div>
+
+    <h2 id="rules">5. Summary of Contest Rules (v0.2)</h2>
+    <p>
+      See <a href="https://github.com/murbard/english-grammar-contest/blob/main/RULES.md"><code>RULES.md</code></a> in the repository for the full normative specification.
+      Key limits and requirements:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Constraint</th><th class="num">Maximum</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Categories / Feature types / Values per type</td><td class="num">1,024 / 256 / 256</td></tr>
+        <tr><td>Production schemas / Named weights</td><td class="num">262,144 / 65,536</td></tr>
+        <tr><td>Candidate assignments (before guards)</td><td class="num">16,777,216</td></tr>
+        <tr><td>Ground rules (after guards) / Distinct ground states</td><td class="num">1,000,000 / 65,536</td></tr>
+        <tr><td>Outgoing ground rules per reachable state</td><td class="num">4,096</td></tr>
+        <tr><td>Judge memory per entry (Linux cgroup v2, swap off)</td><td class="num">4 GiB</td></tr>
+        <tr><td>Nonzero chart items per segment of length <em>n</em></td><td class="num">4,096 × <em>n</em></td></tr>
+        <tr><td>Inference contributions per segment of length <em>n</em></td><td class="num">100,000 × <em>n</em></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Strict termination:</strong> Every reachable state must be productive, unary rules must be acyclic, and the grammar must pass the exact rational strict contraction test (expected expansion count finite from every reachable state).</li>
+      <li><strong>Exact marginal probability:</strong> Score is <code>-sum log2 P(x) / N</code> over all segments <code>x</code>, summing over every complete derivation. Any segment with zero probability gives score <code>+∞</code> and no rank.</li>
+      <li><strong>No cross-segment state:</strong> Each segment (1–512 Unicode code points) is scored independently from the start state.</li>
+    </ul>
+
+    <h2 id="data">6. Public Training Set &amp; Secret Validation Set</h2>
+    <h3>Public training set</h3>
+    <ul>
+      <li><strong>Quick-start sample:</strong> <code>data/sample_train.txt</code> (500 normalized English segments) is included directly in the repository so you can test immediately.</li>
+      <li><strong>Full public training set:</strong> Download the full normalized training archive from the repository's <strong>GitHub Releases</strong> page (UTF-8, one LF-delimited segment of 1–512 code points per line, preprocessed with <code>tools/preprocess.py</code>).</li>
+    </ul>
+
+    <h3>Secret validation set</h3>
+    <p>
+      Final rankings are computed on a held-out English validation set of at least
+      <strong>1,000,000 Unicode code points</strong> spanning at least 12 works, 12 authors, and
+      3 genres, normalized and deduplicated against the public training set with
+      <code>tools/preprocess.py</code> (Unicode 16.0.0 NFC, 1–512 code points, 12-code-point
+      casefolded Jaccard &lt; 0.80).
+    </p>
+    <div class="callout">
+      <strong>Anti-leakage policy:</strong> The secret validation set (5,179 segments, 1,825,450 code points,
+      15 works, 15 disjoint authors, 4 genres) is assembled independently and kept completely outside this
+      repository. Neither its text nor its source list is published before judging closes.<br><br>
+      <strong>Frozen SHA-256 commitment (<code>hidden_eval.txt</code>):</strong><br>
+      <code>cc0f3fc697fb25890adba5655706c7ad8581419a827fa725de5fdaab5121f685</code>
+      (see <a href="https://github.com/murbard/english-grammar-contest/blob/main/COMMITMENT.md"><code>COMMITMENT.md</code></a>).
+    </div>
+
+    <h2 id="submit">7. How to Submit</h2>
+    <ol>
+      <li>Validate your grammar locally with <code>./gfc validate my_model.gfc --division &lt;div&gt;</code> and test it on <code>data/sample_train.txt</code> (or via <code>./tools/run_judge.sh</code> to verify the 4 GiB memory cap).</li>
+      <li>Submit your <code>.gfc</code> file (and optional state-label TSV) along with your team name and chosen division via the submission channel listed in the repository README before the deadline.</li>
+      <li>Each team may update its entry once per division per 24 hours. Only the final entry per division runs on the secret validation set, once each, after submissions close.</li>
+    </ol>
+  </main>
+
+  <footer>
+    English Grammar Contest · Reference implementation and rules v0.2 · Built for reproducible science.
+  </footer>
+</body>
+</html>
