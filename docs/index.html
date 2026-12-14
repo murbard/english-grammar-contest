@@ -12,7 +12,6 @@
       <a class="brand" href="#top">English Grammar Contest</a>
       <nav>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="#divisions">Divisions</a>
         <a href="#quickstart">Quick Start</a>
         <a href="#sample">Sample Grammar</a>
         <a href="#format">Binary Format</a>
@@ -87,31 +86,12 @@
       <button class="league-tab" data-league="XXL" role="tab" aria-selected="false">XXL (4 MiB)</button>
     </div>
     <div id="leaderboard-panels"></div>
-
-    <h2 id="divisions">1. Size Divisions (Leagues)</h2>
     <p>
-      An entry is one binary <code>.gfc</code> file and one chosen league (1 KiB = 1,024 bytes).
-      Training compute and training tools are unrestricted; only the grammar file runs through the judge.
+      An entry is one binary <code>.gfc</code> file in any of the six leagues above (1 KiB = 1,024 bytes).
+      Training compute and tools are unrestricted; only the grammar file runs through the judge.
     </p>
-    <table>
-      <thead>
-        <tr>
-          <th>League</th>
-          <th class="num">Maximum Size (bytes)</th>
-          <th>Human Size</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>XS</td><td class="num">4,096</td><td>4 KiB</td></tr>
-        <tr><td>S</td><td class="num">16,384</td><td>16 KiB</td></tr>
-        <tr><td>M</td><td class="num">65,536</td><td>64 KiB</td></tr>
-        <tr><td>L</td><td class="num">262,144</td><td>256 KiB</td></tr>
-        <tr><td>XL</td><td class="num">1,048,576</td><td>1 MiB</td></tr>
-        <tr><td>XXL</td><td class="num">4,194,304</td><td>4 MiB</td></tr>
-      </tbody>
-    </table>
 
-    <h2 id="quickstart">2. Quick Start</h2>
+    <h2 id="quickstart">1. Quick Start</h2>
     <p>
       The public repository includes the clean, audited C++17 reference judge (<code>gfc</code>),
       unit tests, corpus preprocessor, and the <strong>Glide</strong> 1 MiB baseline grammar.
@@ -133,7 +113,7 @@ make test
 # Draw unconditional samples from the grammar
 ./gfc sample examples/glide.gfc --seed 7 --count 5</code></pre>
 
-    <h2 id="sample">3. Sample Grammar: Glide (1 MiB XL Baseline)</h2>
+    <h2 id="sample">2. Sample Grammar: Glide (1 MiB XL Baseline)</h2>
     <p>
       To show what a real contest entry looks like, the repository ships <strong>Glide</strong>
       (<code>examples/glide.gfc</code>), a 1,048,576-byte XL-division grammar with
@@ -153,7 +133,7 @@ make test
       <code>posterior</code>, <code>expected-counts</code>, <code>sample</code>, and <code>condition</code>.
     </div>
 
-    <h2 id="format">4. Binary File Format (<code>GFC\x01</code>)</h2>
+    <h2 id="format">3. Binary File Format (<code>GFC\x01</code>)</h2>
     <p>
       There is no compression wrapper, padding, metadata, or executable section. All integers except
       the four header bytes use <strong>shortest-form unsigned LEB128</strong> (at most 5 bytes,
@@ -207,7 +187,7 @@ make test
       <div class="hex-cell">00<span>Weight idx 0</span></div>
     </div>
 
-    <h2 id="rules">5. Summary of Contest Rules (v0.2)</h2>
+    <h2 id="rules">4. Summary of Contest Rules (v0.2)</h2>
     <p>
       See <a href="https://github.com/murbard/english-grammar-contest/blob/main/RULES.md"><code>RULES.md</code></a> in the repository for the full normative specification.
       Key limits and requirements:
@@ -229,7 +209,7 @@ make test
       <li><strong>No cross-segment state:</strong> Each segment (1–512 Unicode code points) is scored independently from the start state.</li>
     </ul>
 
-    <h2 id="data">6. Public Training Set &amp; Secret Validation Set</h2>
+    <h2 id="data">5. Public Training Set &amp; Secret Validation Set</h2>
     <h3>Public training set</h3>
     <ul>
       <li><strong>Quick-start sample:</strong> <code>data/sample_train.txt</code> (500 normalized printable-ASCII English segments) is included directly in the repository so you can test immediately.</li>
@@ -253,7 +233,7 @@ make test
       (see <a href="https://github.com/murbard/english-grammar-contest/blob/main/COMMITMENT.md"><code>COMMITMENT.md</code></a>).
     </div>
 
-    <h2 id="submit">7. How to Submit</h2>
+    <h2 id="submit">6. How to Submit</h2>
     <ol>
       <li>Validate your grammar locally with <code>./gfc validate my_model.gfc --division &lt;div&gt;</code> and test it on <code>data/sample_train.txt</code> (or via <code>./tools/run_judge.sh</code> to verify the 4 GiB memory cap).</li>
       <li>Open a <a href="https://github.com/murbard/english-grammar-contest/pulls"><strong>Pull Request</strong></a> adding <code>submissions/&lt;handle&gt;/&lt;league&gt;.gfc</code> (where <code>&lt;league&gt;</code> is one of <code>xs</code>, <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code>, or <code>xxl</code>). Please note in your PR description (or <code>submissions/&lt;handle&gt;/README.md</code>) the <strong>model / tool used</strong> to build the grammar (e.g., <code>Codex Astra 6.3</code>, custom Python/C++, human-crafted, etc.).</li>
