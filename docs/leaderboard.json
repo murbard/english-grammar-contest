@@ -1,8 +1,52 @@
 {
-  "XS": [],
-  "S": [],
-  "M": [],
-  "L": [],
+  "XS": [
+    {
+      "entry": "Baseline-XS",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xs.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 4014,
+      "bpc": "3.097633",
+      "date": "2026-12-14"
+    }
+  ],
+  "S": [
+    {
+      "entry": "Baseline-S",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/s.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 16349,
+      "bpc": "2.591104",
+      "date": "2026-12-14"
+    }
+  ],
+  "M": [
+    {
+      "entry": "Baseline-M",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/m.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 65524,
+      "bpc": "2.171439",
+      "date": "2026-12-14"
+    }
+  ],
+  "L": [
+    {
+      "entry": "Baseline-L",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/l.gfc",
+      "team": "murbard",
+      "team_url": "https://github.com/murbard",
+      "model": "Codex Astra 6.3",
+      "bytes": 262133,
+      "bpc": "1.947535",
+      "date": "2026-12-14"
+    }
+  ],
   "XL": [
     {
       "entry": "Glide",

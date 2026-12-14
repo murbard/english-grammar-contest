@@ -66,10 +66,19 @@
     <h2 id="leaderboard">Leaderboard</h2>
     <p>
       Permanent rolling Top 10 leaderboard for each league, ranked by lowest
-      <strong>bits per ASCII character (BPC)</strong> on the frozen secret validation set
+      <strong>bits per ASCII character (BPC)</strong> (equivalently lowest character
+      <strong>perplexity</strong> 2<sup>BPC</sup>) on the frozen secret validation set
       (<code>hidden_eval.txt</code>, 8,273 segments, 1,270,226 clean-prose ASCII characters).
       There is no deadline—beat any entry to climb the board.
     </p>
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Model Size vs. Character Perplexity (2<sup>BPC</sup>)</span>
+        <span class="chart-sub">Log-scale size · dashed line = Pareto frontier · hover for details, click to jump to league</span>
+      </div>
+      <div id="scatter-wrap"></div>
+      <div id="scatter-tooltip" class="scatter-tooltip"></div>
+    </div>
     <div class="league-tabs" role="tablist" aria-label="League leaderboards">
       <button class="league-tab" data-league="XS" role="tab" aria-selected="false">XS (4 KiB)</button>
       <button class="league-tab" data-league="S" role="tab" aria-selected="false">S (16 KiB)</button>
@@ -291,12 +300,14 @@ make test
             const teamHtml = e.team_url
               ? `<a href="${esc(e.team_url)}">${esc(e.team)}</a>`
               : esc(e.team);
+            const ppl = Math.pow(2, parseFloat(e.bpc)).toFixed(3);
             rows += `<tr>
               <td class="num">${rank}</td>
               <td>${modelHtml}</td>
               <td>${teamHtml}</td>
               <td>${esc(e.model || "—")}</td>
               <td class="num">${Number(e.bytes).toLocaleString("en-US")}</td>
+              <td class="num">${ppl}</td>
               <td class="num"><strong>${esc(e.bpc)}</strong></td>
               <td>${esc(e.date)}</td>
             </tr>`;
@@ -306,6 +317,7 @@ make test
               <td>—</td>
               <td>—</td>
               <td>—</td>
+              <td class="num">—</td>
               <td class="num">—</td>
               <td class="num">—</td>
               <td>—</td>
@@ -321,6 +333,7 @@ make test
               <th>Author</th>
               <th>Model / Tool</th>
               <th class="num">Size (bytes)</th>
+              <th class="num">Perplexity</th>
               <th class="num">Hidden BPC</th>
               <th>Date (UTC)</th>
             </tr>
@@ -330,19 +343,128 @@ make test
         container.appendChild(panel);
       }
 
-      document.querySelectorAll(".league-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const lg = btn.dataset.league;
-          document.querySelectorAll(".league-tab").forEach(b => {
-            const on = b.dataset.league === lg;
-            b.classList.toggle("active", on);
-            b.setAttribute("aria-selected", on ? "true" : "false");
-          });
-          document.querySelectorAll(".league-panel").forEach(p => {
-            p.classList.toggle("active", p.dataset.league === lg);
-          });
+      function activateLeague(lg) {
+        document.querySelectorAll(".league-tab").forEach(b => {
+          const on = b.dataset.league === lg;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
         });
+        document.querySelectorAll(".league-panel").forEach(p => {
+          p.classList.toggle("active", p.dataset.league === lg);
+        });
+      }
+
+      document.querySelectorAll(".league-tab").forEach(btn => {
+        btn.addEventListener("click", () => activateLeague(btn.dataset.league));
       });
+
+      // Render Size vs. Perplexity (2^BPC) SVG scatter plot
+      const allPts = [];
+      for (const lg of leagues) {
+        for (const e of (data[lg] || [])) {
+          const bpc = parseFloat(e.bpc);
+          const bytes = Number(e.bytes);
+          if (Number.isFinite(bpc) && bytes > 0) {
+            allPts.push({ ...e, league: lg, bpcNum: bpc, ppl: Math.pow(2, bpc), bytes });
+          }
+        }
+      }
+
+      const scatterWrap = document.getElementById("scatter-wrap");
+      const tooltip = document.getElementById("scatter-tooltip");
+      if (allPts.length > 0 && scatterWrap) {
+        const W = 860, H = 310;
+        const pad = { top: 20, right: 32, bottom: 44, left: 56 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const minLogX = Math.log2(2048);       // 2 KiB
+        const maxLogX = Math.log2(4194304);    // 4 MiB
+        const maxPpl = Math.ceil(Math.max(...allPts.map(p => p.ppl), 9) + 0.5);
+        const minPpl = 2;
+
+        const sx = bytes => pad.left + ((Math.log2(bytes) - minLogX) / (maxLogX - minLogX)) * plotW;
+        const sy = ppl => pad.top + ((maxPpl - ppl) / (maxPpl - minPpl)) * plotH;
+
+        const caps = [
+          { lg: "XS",  bytes: 4096,    label: "4 KiB" },
+          { lg: "S",   bytes: 16384,   label: "16 KiB" },
+          { lg: "M",   bytes: 65536,   label: "64 KiB" },
+          { lg: "L",   bytes: 262144,  label: "256 KiB" },
+          { lg: "XL",  bytes: 1048576, label: "1 MiB" },
+          { lg: "XXL", bytes: 4194304, label: "4 MiB" }
+        ];
+
+        const colors = {
+          XS: "#d97706", S: "#059669", M: "#0284c7",
+          L: "#7c3aed", XL: "#1d4ed8", XXL: "#dc2626"
+        };
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model Size versus Character Perplexity scatter plot">`;
+
+        // Horizontal Y gridlines (perplexity)
+        for (let yv = minPpl; yv <= maxPpl; yv += 1) {
+          const y = sy(yv);
+          svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+          svg += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${yv}</text>`;
+        }
+
+        // Vertical X league cap lines
+        for (const c of caps) {
+          const x = sx(c.bytes);
+          svg += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/>`;
+          svg += `<text x="${x}" y="${H - pad.bottom + 16}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${c.lg}</text>`;
+          svg += `<text x="${x}" y="${H - pad.bottom + 30}" text-anchor="middle" font-size="10" fill="var(--muted)">${c.label}</text>`;
+        }
+
+        // Axis labels
+        svg += `<text x="16" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--muted)" transform="rotate(-90 16 ${pad.top + plotH / 2})">Perplexity (2^BPC)</text>`;
+
+        // Pareto frontier (sorted by size ascending, strictly decreasing perplexity)
+        const bySize = [...allPts].sort((a, b) => a.bytes - b.bytes || a.ppl - b.ppl);
+        const frontier = [];
+        let bestPpl = Infinity;
+        for (const p of bySize) {
+          if (p.ppl < bestPpl) {
+            frontier.push(p);
+            bestPpl = p.ppl;
+          }
+        }
+        if (frontier.length >= 2) {
+          const d = frontier.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.bytes).toFixed(1)},${sy(p.ppl).toFixed(1)}`).join(" ");
+          svg += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>`;
+        }
+
+        // Scatter points + labels
+        allPts.forEach((p, idx) => {
+          const cx = sx(p.bytes);
+          const cy = sy(p.ppl);
+          const col = colors[p.league] || "var(--accent)";
+          svg += `<circle class="pt" data-idx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="2" style="cursor:pointer"/>`;
+          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.entry)}</text>`;
+          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy + 7).toFixed(1)}" font-size="10" fill="var(--muted)">${p.ppl.toFixed(2)} (${esc(p.bpc)} BPC)</text>`;
+        });
+
+        svg += `</svg>`;
+        scatterWrap.innerHTML = svg;
+
+        const card = scatterWrap.closest(".chart-card");
+        scatterWrap.querySelectorAll(".pt").forEach(el => {
+          const p = allPts[Number(el.dataset.idx)];
+          el.addEventListener("mouseenter", ev => {
+            const rect = card.getBoundingClientRect();
+            tooltip.innerHTML = `<strong>${esc(p.entry)}</strong> (${p.league})<br>` +
+              `Author: ${esc(p.team)} · ${esc(p.model || "—")}<br>` +
+              `Size: ${p.bytes.toLocaleString("en-US")} B<br>` +
+              `Perplexity: <strong>${p.ppl.toFixed(3)}</strong> (${esc(p.bpc)} BPC)`;
+            tooltip.style.left = Math.min(ev.clientX - rect.left + 12, rect.width - 210) + "px";
+            tooltip.style.top = Math.max(ev.clientY - rect.top - 64, 8) + "px";
+            tooltip.style.opacity = "1";
+          });
+          el.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
+          el.addEventListener("click", () => activateLeague(p.league));
+        });
+      }
     })();
   </script>
 </body>
