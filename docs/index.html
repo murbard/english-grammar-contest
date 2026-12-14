@@ -66,15 +66,14 @@
     <h2 id="leaderboard">Leaderboard</h2>
     <p>
       Permanent rolling Top 10 leaderboard for each league, ranked by lowest
-      <strong>bits per ASCII character (BPC)</strong> (equivalently lowest character
-      <strong>perplexity</strong> 2<sup>BPC</sup>) on the frozen secret validation set
+      <strong>bits per ASCII character (BPC)</strong> on the frozen secret validation set
       (<code>hidden_eval.txt</code>, 8,273 segments, 1,270,226 clean-prose ASCII characters).
       There is no deadline—beat any entry to climb the board.
     </p>
     <div class="chart-card">
       <div class="chart-header">
-        <span class="chart-title">Model Size vs. Character Perplexity (2<sup>BPC</sup>)</span>
-        <span class="chart-sub">Log-scale size · dashed line = Pareto frontier · hover for details, click to jump to league</span>
+        <span class="chart-title">Model Size vs. Hidden BPC</span>
+        <span class="chart-sub">Log-scale size · lower BPC is better · dashed line = Pareto frontier · hover for details, click to jump to league</span>
       </div>
       <div id="scatter-wrap"></div>
       <div id="scatter-tooltip" class="scatter-tooltip"></div>
@@ -300,14 +299,12 @@ make test
             const teamHtml = e.team_url
               ? `<a href="${esc(e.team_url)}">${esc(e.team)}</a>`
               : esc(e.team);
-            const ppl = Math.pow(2, parseFloat(e.bpc)).toFixed(3);
             rows += `<tr>
               <td class="num">${rank}</td>
               <td>${modelHtml}</td>
               <td>${teamHtml}</td>
               <td>${esc(e.model || "—")}</td>
               <td class="num">${Number(e.bytes).toLocaleString("en-US")}</td>
-              <td class="num">${ppl}</td>
               <td class="num"><strong>${esc(e.bpc)}</strong></td>
               <td>${esc(e.date)}</td>
             </tr>`;
@@ -317,7 +314,6 @@ make test
               <td>—</td>
               <td>—</td>
               <td>—</td>
-              <td class="num">—</td>
               <td class="num">—</td>
               <td class="num">—</td>
               <td>—</td>
@@ -333,7 +329,6 @@ make test
               <th>Author</th>
               <th>Model / Tool</th>
               <th class="num">Size (bytes)</th>
-              <th class="num">Perplexity</th>
               <th class="num">Hidden BPC</th>
               <th>Date (UTC)</th>
             </tr>
@@ -358,14 +353,14 @@ make test
         btn.addEventListener("click", () => activateLeague(btn.dataset.league));
       });
 
-      // Render Size vs. Perplexity (2^BPC) SVG scatter plot
+      // Render Size vs. Hidden BPC SVG scatter plot
       const allPts = [];
       for (const lg of leagues) {
         for (const e of (data[lg] || [])) {
           const bpc = parseFloat(e.bpc);
           const bytes = Number(e.bytes);
           if (Number.isFinite(bpc) && bytes > 0) {
-            allPts.push({ ...e, league: lg, bpcNum: bpc, ppl: Math.pow(2, bpc), bytes });
+            allPts.push({ ...e, league: lg, bpcNum: bpc, bytes });
           }
         }
       }
@@ -380,11 +375,11 @@ make test
 
         const minLogX = Math.log2(2048);       // 2 KiB
         const maxLogX = Math.log2(4194304);    // 4 MiB
-        const maxPpl = Math.ceil(Math.max(...allPts.map(p => p.ppl), 9) + 0.5);
-        const minPpl = 2;
+        const maxBpc = Math.ceil(Math.max(...allPts.map(p => p.bpcNum), 3.0) * 2) / 2;
+        const minBpc = Math.max(0.5, Math.floor((Math.min(...allPts.map(p => p.bpcNum), 1.5) - 0.3) * 2) / 2);
 
         const sx = bytes => pad.left + ((Math.log2(bytes) - minLogX) / (maxLogX - minLogX)) * plotW;
-        const sy = ppl => pad.top + ((maxPpl - ppl) / (maxPpl - minPpl)) * plotH;
+        const sy = bpc => pad.top + ((maxBpc - bpc) / (maxBpc - minBpc)) * plotH;
 
         const caps = [
           { lg: "XS",  bytes: 4096,    label: "4 KiB" },
@@ -400,13 +395,13 @@ make test
           L: "#7c3aed", XL: "#1d4ed8", XXL: "#dc2626"
         };
 
-        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model Size versus Character Perplexity scatter plot">`;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model Size versus Hidden BPC scatter plot">`;
 
-        // Horizontal Y gridlines (perplexity)
-        for (let yv = minPpl; yv <= maxPpl; yv += 1) {
+        // Horizontal Y gridlines (BPC, step 0.5)
+        for (let yv = minBpc; yv <= maxBpc + 1e-9; yv += 0.5) {
           const y = sy(yv);
           svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
-          svg += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${yv}</text>`;
+          svg += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${yv.toFixed(1)}</text>`;
         }
 
         // Vertical X league cap lines
@@ -417,32 +412,32 @@ make test
           svg += `<text x="${x}" y="${H - pad.bottom + 30}" text-anchor="middle" font-size="10" fill="var(--muted)">${c.label}</text>`;
         }
 
-        // Axis labels
-        svg += `<text x="16" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--muted)" transform="rotate(-90 16 ${pad.top + plotH / 2})">Perplexity (2^BPC)</text>`;
+        // Axis label
+        svg += `<text x="16" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--muted)" transform="rotate(-90 16 ${pad.top + plotH / 2})">Hidden BPC (bits / char)</text>`;
 
-        // Pareto frontier (sorted by size ascending, strictly decreasing perplexity)
-        const bySize = [...allPts].sort((a, b) => a.bytes - b.bytes || a.ppl - b.ppl);
+        // Pareto frontier (sorted by size ascending, strictly decreasing BPC)
+        const bySize = [...allPts].sort((a, b) => a.bytes - b.bytes || a.bpcNum - b.bpcNum);
         const frontier = [];
-        let bestPpl = Infinity;
+        let bestBpc = Infinity;
         for (const p of bySize) {
-          if (p.ppl < bestPpl) {
+          if (p.bpcNum < bestBpc) {
             frontier.push(p);
-            bestPpl = p.ppl;
+            bestBpc = p.bpcNum;
           }
         }
         if (frontier.length >= 2) {
-          const d = frontier.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.bytes).toFixed(1)},${sy(p.ppl).toFixed(1)}`).join(" ");
+          const d = frontier.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.bytes).toFixed(1)},${sy(p.bpcNum).toFixed(1)}`).join(" ");
           svg += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>`;
         }
 
         // Scatter points + labels
         allPts.forEach((p, idx) => {
           const cx = sx(p.bytes);
-          const cy = sy(p.ppl);
+          const cy = sy(p.bpcNum);
           const col = colors[p.league] || "var(--accent)";
           svg += `<circle class="pt" data-idx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="2" style="cursor:pointer"/>`;
           svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.entry)}</text>`;
-          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy + 7).toFixed(1)}" font-size="10" fill="var(--muted)">${p.ppl.toFixed(2)} (${esc(p.bpc)} BPC)</text>`;
+          svg += `<text x="${(cx + 9).toFixed(1)}" y="${(cy + 7).toFixed(1)}" font-size="10" fill="var(--muted)">${esc(p.bpc)} BPC</text>`;
         });
 
         svg += `</svg>`;
@@ -456,7 +451,7 @@ make test
             tooltip.innerHTML = `<strong>${esc(p.entry)}</strong> (${p.league})<br>` +
               `Author: ${esc(p.team)} · ${esc(p.model || "—")}<br>` +
               `Size: ${p.bytes.toLocaleString("en-US")} B<br>` +
-              `Perplexity: <strong>${p.ppl.toFixed(3)}</strong> (${esc(p.bpc)} BPC)`;
+              `Hidden BPC: <strong>${esc(p.bpc)}</strong>`;
             tooltip.style.left = Math.min(ev.clientX - rect.left + 12, rect.width - 210) + "px";
             tooltip.style.top = Math.max(ev.clientY - rect.top - 64, 8) + "px";
             tooltip.style.opacity = "1";
