@@ -50,25 +50,24 @@ The judge compiles the schemas into ground rules before scoring.
 | Object | Allowed count |
 |---|---:|
 | Start states | 1 |
-| Categories | 1–1,024 |
-| Feature types | 0–256 |
+| Categories | ≥ 1 |
+| Feature types | ≥ 0 |
 | Values per feature type | 1–256 |
-| Distinct feature slots per category | 0–16 |
+| Distinct feature slots per category | ≥ 0 |
 | Typed local variables per schema | 0–32 |
-| Guards per schema | 0–64 |
-| Production schemas in the file | 1–262,144 |
-| Named weight entries in the file | 1–65,536 |
+| Guards per schema | ≥ 0 |
+| Production schemas in the file | ≥ 1 |
+| Named weight entries in the file | ≥ 1 |
 | Children per structural production | 1–2 |
-| Code points per terminal literal, before and after transformation | 1–64 |
+| Code points per terminal literal, before and after transformation | ≥ 1 |
 | Candidate variable assignments across all schemas, before guards | 1–16,777,216 |
 | Ground rules across all schemas, after guards | 1–1,000,000 |
 | Distinct ground states appearing in rules or the start state | 1–65,536 |
-| Outgoing ground rules per reachable state | 1–4,096 |
+| Outgoing ground rules per reachable state | ≥ 1 |
 
-Version 0.2 raises the production schema limit to 262,144 and extends the
-divisions up to 4 MiB (XL at 1 MiB, Open at 4 MiB). The wire format is
-unchanged. The limits on schemas, weights, states and expanded rules apply
-independently of the division byte cap.
+Counts marked `≥ 0` or `≥ 1` have no separate cap beyond the division byte
+limit. The wire format is unchanged, and the limits on candidate assignments,
+ground rules and distinct ground states apply independently of the byte cap.
 
 There are exactly three production forms.
 
@@ -211,8 +210,8 @@ occurrence, a rule kind, its payload, a list of guards and a weight index.
 - A category occurrence is a category ID followed by exactly one term per
   slot, with no slot count. Constant k is encoded as 2k. Variable j is
   encoded as 2j + 1. Variable indices restart at zero for each schema.
-- Kind 0 has a transform ID, a byte count from 1 through 256, and that
-  many bytes of strict UTF-8. The code point limits in section 2 also apply.
+- Kind 0 has a transform ID, a positive byte count, and that many bytes of
+  strict UTF-8. Empty literals and U+000A/U+000D are forbidden.
 - Kind 1 has one child occurrence. Kind 2 has two child occurrences in
   left-to-right order.
 - Every guard starts with an operator ID, a type ID and a first term.
@@ -333,7 +332,7 @@ zero points in the ranking.
 | Posterior | Probability that a specified span has a node matching a category and supplied slot values |
 | Expected counts | Expected number of uses of each ground rule given the segment |
 | Sample | One unconditional derivation from the start state |
-| Condition | Probability and posterior forest for one required span, category and up to 16 slot values |
+| Condition | Probability and posterior forest for one required span, category and supplied slot values |
 
 For parse ties choose the lexicographically smallest preorder sequence of
 ground rule IDs. A span query is a presence event, even if several nodes

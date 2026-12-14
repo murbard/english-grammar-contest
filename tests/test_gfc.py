@@ -340,6 +340,19 @@ class TestGfcReference(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.splitlines(), ["a"] * 5)
 
+    def test_relaxed_byte_bounded_limits(self):
+        # >64 code-point literal (100 chars) and >4,096 outgoing rules from one state must pass
+        long_lit = "a" * 100
+        schemas = [schema_term([], encode_occ(0), 0, long_lit, [], 0)]
+        schemas.extend(schema_term([], encode_occ(0), 0, f"w{i}", [], 0) for i in range(4100))
+        data = build_gfc(domains=[], categories=[[]], weights=[1], start=(0, []), schemas=schemas)
+        m = self.write_model("relaxed.gfc", data)
+        r = run_gfc("validate", m, "--division", "large")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s = self.write_segs("long.txt", [long_lit])
+        r = run_gfc("score", m, s)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
 
 class TestPreprocess(unittest.TestCase):
     def test_normalize_and_segment(self):

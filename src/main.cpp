@@ -198,9 +198,6 @@ SpanQuery parse_span_query(int argc, char** argv, int start_idx) {
         uint32_t val = static_cast<uint32_t>(std::stoul(arg.substr(eq + 1)));
         q.constraints.emplace_back(slot_idx, val);
     }
-    if (q.constraints.size() > 16) {
-        throw std::invalid_argument("At most 16 slot constraints are allowed");
-    }
     return q;
 }
 

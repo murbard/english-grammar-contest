@@ -158,8 +158,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
     // 1. Feature types
     uint32_t num_types = r.u32();
-    if (num_types > kMaxFeatureTypes) {
-        throw FormatError("Too many feature types");
+    if (num_types > data.size()) {
+        throw FormatError("Feature type count exceeds remaining input");
     }
     g.domains.resize(num_types);
     for (uint32_t i = 0; i < num_types; ++i) {
@@ -172,14 +172,14 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
     // 2. Categories
     uint32_t num_cats = r.u32();
-    if (num_cats < 1 || num_cats > kMaxCategories) {
-        throw FormatError("Category count out of range [1, 1024]");
+    if (num_cats < 1 || num_cats > data.size()) {
+        throw FormatError("Category count must be at least 1");
     }
     g.categories.resize(num_cats);
     for (uint32_t i = 0; i < num_cats; ++i) {
         uint32_t num_slots = r.u32();
-        if (num_slots > kMaxSlotsPerCategory) {
-            throw FormatError("Category slot count exceeds 16");
+        if (num_slots > num_types) {
+            throw FormatError("Category slot count exceeds declared feature types");
         }
         std::vector<uint32_t> slots(num_slots);
         std::set<uint32_t> seen;
@@ -196,8 +196,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
     // 3. Weights
     uint32_t num_weights = r.u32();
-    if (num_weights < 1 || num_weights > kMaxWeights) {
-        throw FormatError("Weight count out of range [1, 65536]");
+    if (num_weights < 1 || num_weights > data.size()) {
+        throw FormatError("Weight count must be at least 1");
     }
     g.weights.resize(num_weights);
     for (uint32_t i = 0; i < num_weights; ++i) {
@@ -232,8 +232,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
     // 5. Schemas
     uint32_t num_schemas = r.u32();
-    if (num_schemas < 1 || num_schemas > kMaxSchemas) {
-        throw FormatError("Schema count out of range [1, 262144]");
+    if (num_schemas < 1 || num_schemas > data.size()) {
+        throw FormatError("Schema count must be at least 1");
     }
 
     uint64_t total_candidates = 0;
@@ -272,20 +272,17 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
             uint32_t transform_id = r.u32();
             if (transform_id > 3) throw FormatError("Invalid transform ID (expected 0..3)");
             uint32_t byte_len = r.u32();
-            if (byte_len < 1 || byte_len > kMaxLiteralUtf8Bytes) {
-                throw FormatError("Literal byte length out of range [1, 256]");
-            }
-            if (r.pos + byte_len > r.size) {
-                throw FormatError("Unexpected end of file inside terminal literal");
+            if (byte_len < 1 || byte_len > r.size - r.pos) {
+                throw FormatError("Invalid literal byte length");
             }
             std::vector<uint32_t> raw_cps = decode_utf8_strict(r.data + r.pos, byte_len, /*forbid_crlf=*/true);
             r.pos += byte_len;
-            if (raw_cps.empty() || raw_cps.size() > kMaxLiteralCodePoints) {
-                throw FormatError("Literal code point count out of range [1, 64]");
+            if (raw_cps.empty()) {
+                throw FormatError("Empty terminal literal is forbidden");
             }
             literal = apply_transform(raw_cps, transform_id);
-            if (literal.empty() || literal.size() > kMaxLiteralCodePoints) {
-                throw FormatError("Transformed literal code point count out of range [1, 64]");
+            if (literal.empty()) {
+                throw FormatError("Empty transformed terminal literal is forbidden");
             }
         } else if (kind == 1) {
             child1 = read_occurrence(r, g.domains, g.categories, vars, true);
@@ -296,8 +293,8 @@ Grammar decode_gfc(const std::vector<uint8_t>& data, size_t max_bytes) {
 
         // Guards
         uint32_t num_guards = r.u32();
-        if (num_guards > kMaxGuardsPerSchema) {
-            throw FormatError("Guard count exceeds 64");
+        if (num_guards > r.size - r.pos) {
+            throw FormatError("Guard count exceeds remaining input");
         }
         std::vector<Guard> guards(num_guards);
         for (uint32_t gi = 0; gi < num_guards; ++gi) {

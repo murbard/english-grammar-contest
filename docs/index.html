@@ -141,7 +141,7 @@ make test
       <tbody>
         <tr><td>Header</td><td>Four bytes: <code>47 46 43 01</code> (<code>GFC\x01</code>)</td></tr>
         <tr><td>Types</td><td>List of domain sizes (each <code>1..256</code>; values are <code>0..d-1</code>)</td></tr>
-        <tr><td>Categories</td><td>List of slot lists; each slot is a distinct type ID (<code>0..16</code> slots)</td></tr>
+        <tr><td>Categories</td><td>List of slot lists; each slot is a distinct type ID</td></tr>
         <tr><td>Weights</td><td>List of positive integer weights (each <code>1..4,294,967,295</code>)</td></tr>
         <tr><td>Start</td><td>One category occurrence with constant terms only</td></tr>
         <tr><td>Schemas</td><td>List of schema records (see below)</td></tr>
@@ -154,12 +154,12 @@ make test
       <li><strong>Parent occurrence:</strong> category ID followed by one term per slot (constant <code>k</code> encoded as <code>2k</code>; variable <code>j</code> encoded as <code>2j + 1</code>).</li>
       <li><strong>Rule kind &amp; payload:</strong>
         <ul>
-          <li><code>0</code> (terminal): transform ID (<code>0</code>=identity, <code>1</code>=lower, <code>2</code>=title-first/lower-rest, <code>3</code>=upper using Unicode 16.0.0 simple single-code-point mappings), UTF-8 byte count (<code>1..256</code>), strict UTF-8 bytes (<code>1..64</code> code points excluding U+000A and U+000D).</li>
+          <li><code>0</code> (terminal): transform ID (<code>0</code>=identity, <code>1</code>=lower, <code>2</code>=title-first/lower-rest, <code>3</code>=upper using Unicode 16.0.0 simple single-code-point mappings), positive UTF-8 byte count, strict UTF-8 bytes (non-empty, excluding U+000A and U+000D).</li>
           <li><code>1</code> (unary): one child occurrence.</li>
           <li><code>2</code> (binary): two child occurrences in left-to-right order.</li>
         </ul>
       </li>
-      <li><strong>Guards (<code>0..64</code>):</strong> operator ID (<code>0</code>=eq, <code>1</code>=neq, <code>2</code>=membership), type ID, first term, then either a second term (ops 0/1) or a strictly increasing list of domain values (op 2).</li>
+      <li><strong>Guards:</strong> list of guards — operator ID (<code>0</code>=eq, <code>1</code>=neq, <code>2</code>=membership), type ID, first term, then either a second term (ops 0/1) or a strictly increasing list of domain values (op 2).</li>
       <li><strong>Weight index:</strong> index into the Weights table.</li>
     </ol>
 
@@ -191,11 +191,9 @@ make test
         <tr><th>Constraint</th><th class="num">Maximum</th></tr>
       </thead>
       <tbody>
-        <tr><td>Categories / Feature types / Values per type</td><td class="num">1,024 / 256 / 256</td></tr>
-        <tr><td>Production schemas / Named weights</td><td class="num">262,144 / 65,536</td></tr>
+        <tr><td>Values per feature type / Local variables per schema</td><td class="num">256 / 32</td></tr>
         <tr><td>Candidate assignments (before guards)</td><td class="num">16,777,216</td></tr>
         <tr><td>Ground rules (after guards) / Distinct ground states</td><td class="num">1,000,000 / 65,536</td></tr>
-        <tr><td>Outgoing ground rules per reachable state</td><td class="num">4,096</td></tr>
         <tr><td>Judge memory per entry (Linux cgroup v2, swap off)</td><td class="num">4 GiB</td></tr>
         <tr><td>Nonzero chart items per segment of length <em>n</em></td><td class="num">4,096 × <em>n</em></td></tr>
         <tr><td>Inference contributions per segment of length <em>n</em></td><td class="num">100,000 × <em>n</em></td></tr>

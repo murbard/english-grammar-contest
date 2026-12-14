@@ -24,20 +24,14 @@ inline size_t division_max_bytes(Division d) {
 }
 
 // Grammar language limits (Section 2, v0.2)
-inline constexpr uint32_t kMaxCategories            = 1024;
-inline constexpr uint32_t kMaxFeatureTypes          = 256;
+// Object counts naturally bounded by the division byte limit (categories,
+// feature types, slots per category, guards, schemas, weights, literal length,
+// and per-state fanout) are not separately capped.
 inline constexpr uint32_t kMaxValuesPerType         = 256;
-inline constexpr uint32_t kMaxSlotsPerCategory      = 16;
 inline constexpr uint32_t kMaxVarsPerSchema         = 32;
-inline constexpr uint32_t kMaxGuardsPerSchema       = 64;
-inline constexpr uint32_t kMaxSchemas               = 262144;
-inline constexpr uint32_t kMaxWeights               = 65536;
-inline constexpr uint32_t kMaxLiteralCodePoints     = 64;
-inline constexpr uint32_t kMaxLiteralUtf8Bytes      = 256;
 inline constexpr uint64_t kMaxCandidateAssignments  = 16777216;
 inline constexpr uint32_t kMaxGroundRules           = 1000000;
 inline constexpr uint32_t kMaxGroundStates          = 65536;
-inline constexpr uint32_t kMaxOutgoingPerState      = 4096;
 inline constexpr uint32_t kMaxSegmentCodePoints     = 512;
 
 // Resource accounting limits (Section 8)

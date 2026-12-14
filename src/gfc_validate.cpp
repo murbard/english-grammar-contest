@@ -36,10 +36,6 @@ void validate_grammar(Grammar& g) {
         if (outgoing_all[a].empty()) {
             throw ValidationError("Reachable state " + std::to_string(a) + " has no outgoing rules");
         }
-        if (outgoing_all[a].size() > kMaxOutgoingPerState) {
-            throw ValidationError("Reachable state " + std::to_string(a) +
-                                  " exceeds 4,096 outgoing ground rules");
-        }
         for (uint32_t ridx : outgoing_all[a]) {
             const GroundRule& r = g.all_rules[ridx];
             if (r.kind >= 1 && !reachable[r.left]) {
