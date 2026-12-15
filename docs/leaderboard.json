@@ -1,75 +1,75 @@
 {
   "XS": [
     {
-      "entry": "Baseline-XS",
+      "entry": "Fugato XS",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xs.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 4014,
-      "bpc": "3.097633",
-      "date": "2026-12-14"
+      "bytes": 4089,
+      "bpc": "2.896244",
+      "date": "2026-12-15"
     }
   ],
   "S": [
     {
-      "entry": "Baseline-S",
+      "entry": "Fugato S",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/s.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 16349,
-      "bpc": "2.591104",
-      "date": "2026-12-14"
+      "bytes": 16381,
+      "bpc": "2.380440",
+      "date": "2026-12-15"
     }
   ],
   "M": [
     {
-      "entry": "Baseline-M",
+      "entry": "Choral Polish M",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/m.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 65524,
-      "bpc": "2.171439",
-      "date": "2026-12-14"
+      "bytes": 65535,
+      "bpc": "2.043086",
+      "date": "2026-12-15"
     }
   ],
   "L": [
     {
-      "entry": "Baseline-L",
+      "entry": "Choral L",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/l.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 262133,
-      "bpc": "1.947535",
-      "date": "2026-12-14"
+      "bytes": 262141,
+      "bpc": "1.854886",
+      "date": "2026-12-15"
     }
   ],
   "XL": [
     {
-      "entry": "Glide",
-      "url": "https://github.com/murbard/english-grammar-contest/blob/main/examples/glide.gfc",
-      "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/examples/GLIDE_STATES.tsv",
+      "entry": "Choral XL",
+      "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xl.gfc",
+      "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 1048576,
-      "bpc": "1.650569",
-      "date": "2026-12-14"
+      "bytes": 1048518,
+      "bpc": "1.647278",
+      "date": "2026-12-15"
     }
   ],
   "XXL": [
     {
-      "entry": "Onda",
+      "entry": "Maré",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl.gfc",
       "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 4194133,
-      "bpc": "1.603800",
+      "bytes": 4194137,
+      "bpc": "1.603729",
       "date": "2026-12-15"
     }
   ]
