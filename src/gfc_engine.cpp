@@ -249,11 +249,10 @@ void Engine::build_support(const std::vector<uint32_t>& text) {
                         const GroundRule& r = g_.rules[k];
                         uint32_t sc = slot_[base_j + r.right];
                         if (sc == 0) continue;
-                        const Ends& ends_c = chart_[sc];
-                        cur_contributions_ += ends_c.count;
-
                         uint32_t sp = get_or_alloc_slot(i, r.parent);
+                        const Ends& ends_c = chart_[sc];
                         Ends& dst = chart_[sp];
+                        cur_contributions_ += ends_c.count;
                         for (int w = w0; w <= w1; ++w) {
                             uint64_t newly = ends_c.bits[w] & ~dst.bits[w];
                             if (!newly) continue;

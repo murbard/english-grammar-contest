@@ -62,15 +62,15 @@
   ],
   "XXL": [
     {
-      "entry": "Meridian",
+      "entry": "Onda",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl.gfc",
       "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 4189732,
-      "bpc": "1.612197",
-      "date": "2026-12-14"
+      "bytes": 4194133,
+      "bpc": "1.603800",
+      "date": "2026-12-15"
     }
   ]
 }
