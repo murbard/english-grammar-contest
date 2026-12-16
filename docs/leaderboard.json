@@ -1,76 +1,76 @@
 {
   "XS": [
     {
-      "entry": "Fugato XS",
+      "entry": "Legame Pool XS",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xs.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 4089,
-      "bpc": "2.896244",
-      "date": "2026-12-15"
+      "bytes": 4095,
+      "bpc": "2.874374",
+      "date": "2026-12-16"
     }
   ],
   "S": [
     {
-      "entry": "Fugato S",
+      "entry": "Legame Plus S",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/s.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 16381,
-      "bpc": "2.380440",
-      "date": "2026-12-15"
+      "bytes": 16384,
+      "bpc": "2.344482",
+      "date": "2026-12-16"
     }
   ],
   "M": [
     {
-      "entry": "Choral Polish M",
+      "entry": "Legame Plus M",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/m.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 65535,
-      "bpc": "2.043086",
-      "date": "2026-12-15"
+      "bytes": 65536,
+      "bpc": "2.014107",
+      "date": "2026-12-16"
     }
   ],
   "L": [
     {
-      "entry": "Choral L",
+      "entry": "Legame Plus L",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/l.gfc",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 262141,
-      "bpc": "1.854886",
-      "date": "2026-12-15"
+      "bytes": 262142,
+      "bpc": "1.804391",
+      "date": "2026-12-16"
     }
   ],
   "XL": [
     {
-      "entry": "Choral XL",
+      "entry": "Stretto Palette XL",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xl.gfc",
       "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 1048518,
-      "bpc": "1.647278",
-      "date": "2026-12-15"
+      "bytes": 1048484,
+      "bpc": "1.647198",
+      "date": "2026-12-16"
     }
   ],
   "XXL": [
     {
-      "entry": "Maré",
+      "entry": "Crocetta",
       "url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl.gfc",
       "labels_url": "https://github.com/murbard/english-grammar-contest/blob/main/submissions/murbard/xxl_states.tsv",
       "team": "murbard",
       "team_url": "https://github.com/murbard",
       "model": "Codex Astra 6.3",
-      "bytes": 4194137,
-      "bpc": "1.603729",
-      "date": "2026-12-15"
+      "bytes": 4194205,
+      "bpc": "1.593609",
+      "date": "2026-12-16"
     }
   ]
 }
